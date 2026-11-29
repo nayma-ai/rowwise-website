@@ -5,17 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex" />
-    <title>Your Rowwise purchase</title>
+    <meta name="theme-color" content="#09090A" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Your Rowwise purchase — Rowwise</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
     <link
       rel="icon"
       href="/assets/brand/rowwise-mark.svg"
       type="image/svg+xml"
     />
-    <link rel="stylesheet" href="/styles.css?v=fec4cebf309d" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/brand/apple-touch-icon.png"
+    />
+    <script>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("rowwise-theme");
+        } catch {}
+        document.documentElement.dataset.mode = ["light", "dark"].includes(
+          saved,
+        )
+          ? saved
+          : matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=7393396e74d6" />
     <script src="/billing-config.js?v=92ca0e8623fe" defer></script>
-    <script src="/purchase.js" defer></script>
+    <script src="/purchase.js?v=bfcfab76be46" defer></script>
   </head>
   <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+      </symbol>
+    </svg>
     <nav class="site-nav" aria-label="Main navigation">
       <div class="wrap nav-inner">
         <a class="brand" href="/" aria-label="Rowwise home"
@@ -26,44 +66,116 @@
             alt=""
           />rowwise</a
         >
+        <div class="nav-actions">
+          <button
+            class="icon-button theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light theme"
+          >
+            <svg class="icon sun" aria-hidden="true"><use href="#i-sun" /></svg
+            ><svg class="icon moon" aria-hidden="true">
+              <use href="#i-moon" />
+            </svg></button
+          ><a class="btn btn-small" href="/">Back to site</a>
+        </div>
       </div>
     </nav>
-    <main class="page-section">
+    <main class="purchase-shell" id="main">
       <div class="wrap">
-        <div class="section-heading">
+        <div class="purchase-card">
+          <span class="eyebrow">License activation</span>
           <h1 id="purchase-heading">Your Rowwise purchase</h1>
           <p class="section-lede" id="purchase-status" role="status">
             Check your purchase email for access to your license key.
           </p>
+          <p class="purchase-policy">
+            Personal and Pro are one-time licenses. Purchases made by 31
+            December 2026 include lifetime updates to Rowwise. AI provider usage
+            is billed separately.
+          </p>
+          <ol class="purchase-steps">
+            <li>
+              <div>
+                In your purchase email, click <strong>Access Purchase</strong>.
+              </div>
+            </li>
+            <li>
+              <div>Copy your license key from Polar.</div>
+            </li>
+            <li>
+              <div>
+                In Rowwise, open <strong>Settings → License</strong>, paste the
+                key, and click <strong>Activate</strong>.
+              </div>
+            </li>
+          </ol>
+          <div class="ctas">
+            <a class="btn btn-primary" href="/#download">Download Rowwise</a>
+            <a
+              class="btn"
+              href="https://polar.sh/rowwise/portal"
+              rel="noopener noreferrer"
+              >Open purchase portal</a
+            >
+          </div>
+          <p class="purchase-help">
+            Need help?
+            <a class="text-link" href="mailto:support@rowwise.dev"
+              >Email support@rowwise.dev</a
+            >.
+          </p>
         </div>
-        <p>
-          Personal and Pro are one-time licenses. Purchases made by 31 December
-          2026 include lifetime updates to Rowwise. AI provider usage is billed
-          separately.
-        </p>
-        <ol>
-          <li>
-            In your purchase email, click <strong>Access Purchase</strong>.
-          </li>
-          <li>Copy your license key from Polar.</li>
-          <li>
-            In Rowwise, open <strong>Settings → License</strong>, paste the key,
-            and click <strong>Activate</strong>.
-          </li>
-        </ol>
-        <div class="ctas">
-          <a class="btn btn-primary" href="/#download">Download Rowwise</a>
-          <a class="btn" href="https://polar.sh/rowwise/portal"
-            >Open purchase portal</a
-          >
-        </div>
-        <p>
-          Need help?
-          <a class="text-link" href="mailto:support@rowwise.dev"
-            >Email support@rowwise.dev</a
-          >.
-        </p>
       </div>
     </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand" href="/" aria-label="Rowwise home"
+            ><img
+              src="/assets/brand/rowwise-mark.svg"
+              alt=""
+              width="32"
+              height="32"
+            />rowwise</a
+          >
+          <div class="footer-links">
+            <a href="/#features">Product</a><a href="/#mcp">MCP</a
+            ><a href="/#sources">Sources</a><a href="/#pricing">Pricing</a
+            ><a href="mailto:support@rowwise.dev">Support</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-legal"
+            >A product of <a href="https://nayma.ai/">NAYMA</a> · © 2026 NAYMA ·
+            <a href="https://nayma.ai/privacy">Privacy</a> ·
+            <a href="https://nayma.ai/terms">Terms</a></span
+          ><span>Available for macOS, Windows, and Linux.</span>
+        </div>
+      </div>
+    </footer>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const toggle = document.getElementById("theme-toggle");
+        const meta = document.querySelector('meta[name="theme-color"]');
+        function apply(mode) {
+          root.dataset.mode = mode;
+          toggle.setAttribute(
+            "aria-label",
+            mode === "light" ? "Switch to dark theme" : "Switch to light theme",
+          );
+          if (meta) meta.content = mode === "light" ? "#F4F4F2" : "#09090A";
+        }
+        apply(root.dataset.mode);
+        toggle.addEventListener("click", () => {
+          const next = root.dataset.mode === "light" ? "dark" : "light";
+          try {
+            localStorage.setItem("rowwise-theme", next);
+          } catch {}
+          apply(next);
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /purchase.html
+
+Sitemap: https://rowwise.dev/sitemap.xml
