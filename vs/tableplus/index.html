@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rowwise vs TablePlus — SQL Client, Ask AI &amp; Built-in MCP</title>
+    <meta name="description" content="Compare Rowwise and TablePlus for macOS, Windows, and Linux: built-in local MCP server for Claude Code and Cursor, Ask AI with inspectable SQL, local Parquet/CSV/Excel files, and one-time launch pricing." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rowwise" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://rowwise.dev/vs/tableplus/" />
+    <meta property="og:title" content="Rowwise vs TablePlus — SQL Client, Ask AI &amp; Built-in MCP" />
+    <meta property="og:description" content="Compare Rowwise and TablePlus for macOS, Windows, and Linux: built-in local MCP server for Claude Code and Cursor, Ask AI with inspectable SQL, local Parquet/CSV/Excel files, and one-time launch pricing." />
+    <meta property="og:image" content="https://rowwise.dev/assets/brand/rowwise-social-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rowwise logo and wordmark" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@nayma_ai" />
+    <meta name="twitter:title" content="Rowwise vs TablePlus — SQL Client, Ask AI &amp; Built-in MCP" />
+    <meta name="twitter:description" content="Compare Rowwise and TablePlus for macOS, Windows, and Linux: built-in local MCP server for Claude Code and Cursor, Ask AI with inspectable SQL, local Parquet/CSV/Excel files, and one-time launch pricing." />
+    <meta name="twitter:image" content="https://rowwise.dev/assets/brand/rowwise-x-card.png" />
+    <meta name="twitter:image:alt" content="Rowwise app icon" />
+    <meta name="theme-color" content="#09090A" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="NAYMA" />
+    <link rel="canonical" href="https://rowwise.dev/vs/tableplus/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link rel="icon" type="image/svg+xml" href="/assets/brand/rowwise-mark.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("rowwise-theme");
+        } catch {}
+        document.documentElement.dataset.mode = ["light", "dark"].includes(saved)
+          ? saved
+          : matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-mono-latin-wght-normal.woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=592b56c03300" />
+    <script src="/subpage.js?v=d6a6d102d0e1" defer></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XNSVRXYFXT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-XNSVRXYFXT");
+    </script>
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@graph": [
+            {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                        {
+                              "@type": "ListItem",
+                              "position": 1,
+                              "name": "Rowwise",
+                              "item": "https://rowwise.dev/"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 2,
+                              "name": "Rowwise vs TablePlus",
+                              "item": "https://rowwise.dev/vs/tableplus/"
+                        }
+                  ]
+            },
+            {
+                  "@type": "WebPage",
+                  "@id": "https://rowwise.dev/vs/tableplus/#webpage",
+                  "url": "https://rowwise.dev/vs/tableplus/",
+                  "name": "Rowwise vs TablePlus \u2014 SQL Client, Ask AI & Built-in MCP",
+                  "description": "Compare Rowwise and TablePlus for macOS, Windows, and Linux: built-in local MCP server for Claude Code and Cursor, Ask AI with inspectable SQL, local Parquet/CSV/Excel files, and one-time launch pricing.",
+                  "dateModified": "2026-11-29",
+                  "about": {
+                        "@type": "SoftwareApplication",
+                        "@id": "https://rowwise.dev/#software",
+                        "name": "Rowwise"
+                  },
+                  "publisher": {
+                        "@type": "Organization",
+                        "@id": "https://nayma.ai/#organization",
+                        "name": "NAYMA",
+                        "url": "https://nayma.ai/"
+                  }
+            },
+            {
+                  "@type": "FAQPage",
+                  "mainEntity": [
+                        {
+                              "@type": "Question",
+                              "name": "Can Rowwise replace TablePlus for PostgreSQL, MySQL, and SQLite?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "For everyday table browsing, cell filtering, staged row edits, persistent SQL sessions, transactions, SSH tunnels, and schema comparison (PostgreSQL and SQLite), Rowwise covers core daily workflows while adding AI SQL, Ask with evidence, and built-in MCP."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "Do I have to use AI features in Rowwise?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "No. All table browsing, SQL editing, scripts, transactions, imports/exports, and local MCP discovery work without configuring an AI API key."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "How does Rowwise pricing compare during launch?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Through 31 December 2026, Rowwise Personal is $49 (2 devices) and Pro is $69 (5 devices)\u2014both one-time purchases with lifetime updates and every source connector included."
+                              }
+                        }
+                  ]
+            }
+      ]
+}
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+    </svg>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="rowwise home"
+          ><img
+            src="/assets/brand/rowwise-mark.svg"
+            width="32"
+            height="32"
+            alt=""
+          />rowwise</a
+        >
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/mcp/">MCP</a></li>
+          <li><a href="/#sources">Sources</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="icon-button theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light theme"
+          >
+            <svg class="icon sun" aria-hidden="true"><use href="#i-sun" /></svg
+            ><svg class="icon moon" aria-hidden="true">
+              <use href="#i-moon" />
+            </svg></button
+          ><a class="btn btn-primary btn-small" href="/#download">Download</a
+          ><button
+            class="icon-button mobile-toggle"
+            id="mobile-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" tabindex="-1">
+      <section class="subpage-hero" aria-label="Introduction">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Rowwise</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Rowwise vs TablePlus</span>
+          </nav>
+          <span class="eyebrow">Comparison · Desktop Database Clients</span>
+          <h1>Rowwise vs TablePlus<br /><span class="accent">Built for SQL, AI, and MCP.</span></h1>
+          <p class="section-lede">TablePlus is a popular, fast native GUI for everyday relational database editing. Rowwise brings that same local-first desktop focus while adding Business Ask with evidence, AI-assisted SQL with your own keys, local Parquet/CSV/Excel querying, and a built-in local MCP server for coding assistants.</p>
+          <div class="ctas subpage-ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+              Try Rowwise free (14 days)
+            </a>
+            <a class="btn" href="/mcp/">Explore built-in MCP</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="wrap">
+          <h2>Side-by-side overview</h2>
+          <div class="compare-scroll">
+            <table class="compare-table">
+              <caption class="sr-only">Feature and workflow comparison between Rowwise and TablePlus</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Area</th>
+                  <th scope="col" class="compare-rowwise">Rowwise</th>
+                  <th scope="col">TablePlus</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Primary workflow</th>
+                  <td class="compare-rowwise">Database client + Ask AI with evidence + local MCP gateway</td>
+                  <td>Fast native GUI for browsing and editing databases</td>
+                </tr>
+                <tr>
+                  <th scope="row">Built-in local MCP server</th>
+                  <td class="compare-rowwise">Built in (17 tools, localhost HTTP, read-only by default)</td>
+                  <td>Not built in as a native local MCP server</td>
+                </tr>
+                <tr>
+                  <th scope="row">Business Ask &amp; charts</th>
+                  <td class="compare-rowwise">Ask plain-language questions grounded in Knowledge definitions with inline charts &amp; inspectable SQL</td>
+                  <td>Focused on manual SQL and table browsing</td>
+                </tr>
+                <tr>
+                  <th scope="row">AI-assisted SQL</th>
+                  <td class="compare-rowwise">Draft, explain, refine, and fix SQL using OpenAI, Anthropic, Gemini, compatible APIs, or Ollama (no row data sent)</td>
+                  <td>Plugin / optional workflows; primarily manual SQL</td>
+                </tr>
+                <tr>
+                  <th scope="row">Local flat files</th>
+                  <td class="compare-rowwise">Opens CSV, Parquet, JSON/JSONL, and Excel (.xlsx) as versioned read-only connections</td>
+                  <td>Primarily database servers and local SQLite/DuckDB</td>
+                </tr>
+                <tr>
+                  <th scope="row">Supported platforms</th>
+                  <td class="compare-rowwise">macOS (signed universal), Windows (x64), Linux (x86-64)</td>
+                  <td>macOS, Windows, Linux, iOS</td>
+                </tr>
+                <tr>
+                  <th scope="row">Licensing model</th>
+                  <td class="compare-rowwise">One-time Personal ($49, 2 devices) or Pro ($69, 5 devices) launch pricing with lifetime updates through 31 Dec 2026</td>
+                  <td>Perpetual license with annual update renewal or Setapp</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="wrap">
+          <h2>Which one fits your workflow?</h2>
+          <div class="tool-groups">
+            <article class="tool-group compare-card-accent">
+              <h3>Choose Rowwise if…</h3>
+              <ul class="feature-list">
+                <li>You use Claude Code, Cursor, Codex, OpenCode, or VS Code and want a built-in local MCP server with read-only defaults and no credential sharing.</li>
+                <li>You want Ask AI to turn business questions into charts, supporting rows, and inspectable SQL using your own API keys or local Ollama.</li>
+                <li>You regularly inspect local Parquet, CSV, JSON/JSONL, and Excel files alongside PostgreSQL, ClickHouse, Snowflake, BigQuery, or DuckDB.</li>
+                <li>You want launch one-time pricing ($49 / $69 through 31 Dec 2026) with lifetime updates and up to 5 devices on Pro.</li>
+              </ul>
+            </article>
+            <article class="tool-group">
+              <h3>Choose TablePlus if…</h3>
+              <ul class="feature-list">
+                <li>You need an iOS/iPadOS companion app for mobile database administration.</li>
+                <li>You rely on a specific TablePlus plugin or long-established macOS GUI muscle memory and do not need AI Ask or local MCP workflows.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="faq">
+        <div class="wrap faq-layout">
+          <div>
+            <h2>Common questions</h2>
+            <p class="section-lede">
+              Still deciding?
+              <a class="text-link" href="mailto:support@rowwise.dev">Ask us directly <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </p>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Can Rowwise replace TablePlus for PostgreSQL, MySQL, and SQLite?</summary>
+              <p>For everyday table browsing, cell filtering, staged row edits, persistent SQL sessions, transactions, SSH tunnels, and schema comparison (PostgreSQL and SQLite), Rowwise covers core daily workflows while adding AI SQL, Ask with evidence, and built-in MCP.</p>
+            </details>
+            <details>
+              <summary>Do I have to use AI features in Rowwise?</summary>
+              <p>No. All table browsing, SQL editing, scripts, transactions, imports/exports, and local MCP discovery work without configuring an AI API key.</p>
+            </details>
+            <details>
+              <summary>How does Rowwise pricing compare during launch?</summary>
+              <p>Through 31 December 2026, Rowwise Personal is $49 (2 devices) and Pro is $69 (5 devices)—both one-time purchases with lifetime updates and every source connector included.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section download">
+        <div class="wrap">
+          <img class="download-mark" src="/assets/brand/rowwise-mark.svg" width="56" height="56" alt="" />
+          <h2>Try Rowwise on your own databases</h2>
+          <p class="section-lede">14-day free trial on macOS, Windows, and Linux. No card required.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+              Download Rowwise
+            </a>
+            <a class="btn" href="/#pricing">View one-time pricing</a>
+          </div>
+          <div class="related-strip" aria-label="More comparisons and guides">
+            <span class="related-label">Compare &amp; explore:</span>
+            <a class="related-pill" href="/vs/dbeaver/">Rowwise vs DBeaver</a>
+            <a class="related-pill" href="/vs/datagrip/">Rowwise vs DataGrip</a>
+            <a class="related-pill" href="/sources/postgresql/">PostgreSQL</a>
+            <a class="related-pill" href="/mcp/">Built-in MCP</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand" href="/" aria-label="rowwise home"
+            ><img
+              src="/assets/brand/rowwise-mark.svg"
+              alt=""
+              width="32"
+              height="32"
+            />rowwise</a
+          >
+          <div class="footer-links">
+            <a href="/#features">Product</a><a href="/mcp/">MCP</a
+            ><a href="/#sources">Sources</a><a href="/#pricing">Pricing</a
+            ><a href="/changelog/">Changelog</a
+            ><a href="mailto:support@rowwise.dev">Support</a
+            ><a
+              href="https://nayma.ai/roadmap"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Roadmap</a
+            ><a
+              href="https://github.com/nayma-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            ><a
+              href="https://x.com/nayma_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >X</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-legal"
+            >A product of <a href="https://nayma.ai/">NAYMA</a> · © 2026 NAYMA ·
+            <a href="https://nayma.ai/privacy">Privacy</a> ·
+            <a href="https://nayma.ai/terms">Terms</a></span
+          ><span
+            >Product names and trademarks belong to their respective
+            owners.</span
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

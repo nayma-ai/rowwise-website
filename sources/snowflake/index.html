@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snowflake SQL Client with AI Answers &amp; Built-in MCP — Rowwise</title>
+    <meta name="description" content="Lightweight desktop Snowflake SQL client for macOS, Windows, and Linux. Browse schemas, draft Snowflake SQL with AI, inspect Ask answers with evidence, and connect coding assistants via MCP." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rowwise" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://rowwise.dev/sources/snowflake/" />
+    <meta property="og:title" content="Snowflake SQL Client with AI Answers &amp; Built-in MCP — Rowwise" />
+    <meta property="og:description" content="Lightweight desktop Snowflake SQL client for macOS, Windows, and Linux. Browse schemas, draft Snowflake SQL with AI, inspect Ask answers with evidence, and connect coding assistants via MCP." />
+    <meta property="og:image" content="https://rowwise.dev/assets/brand/rowwise-social-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rowwise logo and wordmark" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@nayma_ai" />
+    <meta name="twitter:title" content="Snowflake SQL Client with AI Answers &amp; Built-in MCP — Rowwise" />
+    <meta name="twitter:description" content="Lightweight desktop Snowflake SQL client for macOS, Windows, and Linux. Browse schemas, draft Snowflake SQL with AI, inspect Ask answers with evidence, and connect coding assistants via MCP." />
+    <meta name="twitter:image" content="https://rowwise.dev/assets/brand/rowwise-x-card.png" />
+    <meta name="twitter:image:alt" content="Rowwise app icon" />
+    <meta name="theme-color" content="#09090A" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="NAYMA" />
+    <link rel="canonical" href="https://rowwise.dev/sources/snowflake/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link rel="icon" type="image/svg+xml" href="/assets/brand/rowwise-mark.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("rowwise-theme");
+        } catch {}
+        document.documentElement.dataset.mode = ["light", "dark"].includes(saved)
+          ? saved
+          : matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-mono-latin-wght-normal.woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=592b56c03300" />
+    <script src="/subpage.js?v=d6a6d102d0e1" defer></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XNSVRXYFXT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-XNSVRXYFXT");
+    </script>
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@graph": [
+            {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                        {
+                              "@type": "ListItem",
+                              "position": 1,
+                              "name": "Rowwise",
+                              "item": "https://rowwise.dev/"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 2,
+                              "name": "Sources",
+                              "item": "https://rowwise.dev/#sources"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 3,
+                              "name": "Snowflake",
+                              "item": "https://rowwise.dev/sources/snowflake/"
+                        }
+                  ]
+            },
+            {
+                  "@type": "WebPage",
+                  "@id": "https://rowwise.dev/sources/snowflake/#webpage",
+                  "url": "https://rowwise.dev/sources/snowflake/",
+                  "name": "Snowflake SQL Client with AI Answers & Built-in MCP \u2014 Rowwise",
+                  "description": "Lightweight desktop Snowflake SQL client for macOS, Windows, and Linux. Browse schemas, draft Snowflake SQL with AI, inspect Ask answers with evidence, and connect coding assistants via MCP.",
+                  "dateModified": "2026-11-29",
+                  "about": {
+                        "@type": "SoftwareApplication",
+                        "@id": "https://rowwise.dev/#software",
+                        "name": "Rowwise"
+                  },
+                  "publisher": {
+                        "@type": "Organization",
+                        "@id": "https://nayma.ai/#organization",
+                        "name": "NAYMA",
+                        "url": "https://nayma.ai/"
+                  }
+            },
+            {
+                  "@type": "FAQPage",
+                  "mainEntity": [
+                        {
+                              "@type": "Question",
+                              "name": "Does Rowwise require a Snowflake browser tab or cloud proxy?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "No. Rowwise is a local-first desktop app that connects directly from your machine to Snowflake over HTTPS."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "Does built-in AI send my Snowflake query result rows to the model provider?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "No. Built-in AI sends your prompt, relevant schema metadata, and saved business definitions to your configured AI provider without query result rows. Note that MCP tools do return bounded query results to the connected local client."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "Can I use Rowwise with Snowflake and BigQuery in the same workspace?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Yes. Both Snowflake and BigQuery are included in every Rowwise license alongside 17 other database connectors and local files."
+                              }
+                        }
+                  ]
+            }
+      ]
+}
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
+      </symbol>
+      <symbol id="i-database" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0" />
+      </symbol>
+      <symbol id="i-query" viewBox="0 0 24 24">
+        <path d="m8 5-6 7 6 7m8-14 6 7-6 7m-2-16-4 18" />
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M3 10h18M9 4v16" />
+      </symbol>
+      <symbol id="i-ask" viewBox="0 0 24 24">
+        <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4" y="10" width="16" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="m7 9 3 3-3 3m6 0h4" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+    </svg>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="rowwise home"
+          ><img
+            src="/assets/brand/rowwise-mark.svg"
+            width="32"
+            height="32"
+            alt=""
+          />rowwise</a
+        >
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/mcp/">MCP</a></li>
+          <li><a href="/#sources" aria-current="page">Sources</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="icon-button theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light theme"
+          >
+            <svg class="icon sun" aria-hidden="true"><use href="#i-sun" /></svg
+            ><svg class="icon moon" aria-hidden="true">
+              <use href="#i-moon" />
+            </svg></button
+          ><a class="btn btn-primary btn-small" href="/#download">Download</a
+          ><button
+            class="icon-button mobile-toggle"
+            id="mobile-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" tabindex="-1">
+      <section class="subpage-hero" aria-label="Introduction">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Rowwise</a>
+            <span aria-hidden="true">/</span>
+            <a href="/#sources">Sources</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Snowflake</span>
+          </nav>
+          <div class="source-hero-badge">
+            <span class="source-icon source-icon--lg" aria-hidden="true"><img src="/assets/db/snowflake.svg?v=49ac685600ec" width="32" height="32" alt="" /></span>
+            <span class="eyebrow">Source Guide · Snowflake</span>
+          </div>
+          <h1>Query Snowflake faster<br /><span class="accent">with AI and local MCP.</span></h1>
+          <p class="section-lede">Keep your Snowflake cloud warehouse alongside PostgreSQL, BigQuery, ClickHouse, and local files in one native desktop workspace. Write Snowflake SQL with AI, inspect evidence behind Ask answers, and expose schemas safely over local MCP.</p>
+          <div class="ctas subpage-ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+              Download Rowwise
+            </a>
+            <a class="btn" href="/mcp/">Connect via local MCP</a>
+          </div>
+          <div class="spec-strip">
+            <span>Cloud warehouse over HTTPS</span>
+            <span>Snowflake SQL dialect</span>
+            <span>Ask AI with evidence</span>
+            <span>Saved Read-only mode</span>
+            <span>Built-in local MCP</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="wrap">
+          <h2>Key Snowflake workflows</h2>
+          <div class="workflow-grid">
+            <article class="workflow-card">
+              <svg class="icon" aria-hidden="true"><use href="#i-query" /></svg>
+              <h3>AI-assisted Snowflake SQL</h3>
+              <p>Write Snowflake SQL with dialect-aware formatting and autocomplete, or ask AI to draft, refine, explain, or repair queries using your connected schema—always reviewing before you run.</p>
+            </article>
+            <article class="workflow-card">
+              <svg class="icon" aria-hidden="true"><use href="#i-ask" /></svg>
+              <h3>Business Ask with inspectable SQL</h3>
+              <p>Turn stakeholder questions into concise answers and charts backed by supporting rows and exact Snowflake SQL. Save trusted business definitions in Knowledge so Ask follows them consistently.</p>
+            </article>
+            <article class="workflow-card">
+              <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
+              <h3>Bounded reads &amp; credential control</h3>
+              <p>Keep credentials stored locally in Rowwise, protect production warehouses with saved Read-only mode, and enforce bounded row limits when coding assistants query via MCP.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="wrap split">
+          <div>
+            <span class="eyebrow">Why Rowwise</span>
+            <h2>One desktop workspace for warehouses and app databases</h2>
+            <p class="section-lede">Stop jumping between browser SQL worksheets, local scripts, and separate database GUIs.</p>
+          </div>
+          <div>
+            <ul class="feature-list">
+              <li><strong>Side-by-side multi-source tabs:</strong> Keep a Snowflake warehouse tab open next to PostgreSQL, BigQuery, DuckDB, or a local Parquet export in the same window.</li>
+            <li><strong>Bring your own AI provider:</strong> Use your existing OpenAI, Anthropic, Google Gemini, or compatible API key—or Ollama—with zero Rowwise AI markup. Query result rows stay out of built-in AI prompts.</li>
+            <li><strong>MCP for dbt &amp; data engineering:</strong> Connect Claude Code, Cursor, or Codex to Rowwise’s local MCP server so your assistant can inspect live Snowflake tables and columns while writing models or pipelines.</li>
+            <li><strong>One-time desktop licensing:</strong> No per-seat browser SaaS subscription—Personal ($49 launch) and Pro ($69 launch) include all 19 connectors.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="faq">
+        <div class="wrap faq-layout">
+          <div>
+            <h2>Snowflake FAQ</h2>
+            <p class="section-lede">
+              Have a specific setup question?
+              <a class="text-link" href="mailto:support@rowwise.dev">Talk to us <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </p>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Does Rowwise require a Snowflake browser tab or cloud proxy?</summary>
+              <p>No. Rowwise is a local-first desktop app that connects directly from your machine to Snowflake over HTTPS.</p>
+            </details>
+            <details>
+              <summary>Does built-in AI send my Snowflake query result rows to the model provider?</summary>
+              <p>No. Built-in AI sends your prompt, relevant schema metadata, and saved business definitions to your configured AI provider without query result rows. Note that MCP tools do return bounded query results to the connected local client.</p>
+            </details>
+            <details>
+              <summary>Can I use Rowwise with Snowflake and BigQuery in the same workspace?</summary>
+              <p>Yes. Both Snowflake and BigQuery are included in every Rowwise license alongside 17 other database connectors and local files.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section download">
+        <div class="wrap">
+          <img class="download-mark" src="/assets/brand/rowwise-mark.svg" width="56" height="56" alt="" />
+          <h2>Try Rowwise with Snowflake</h2>
+          <p class="section-lede">14-day free trial on macOS, Windows, and Linux. One-time licenses from $49 at launch.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+              Download Rowwise
+            </a>
+            <a class="btn" href="/#pricing">View one-time pricing</a>
+          </div>
+          <div class="related-strip" aria-label="More source guides">
+            <span class="related-label">More guides:</span>
+            <a class="related-pill" href="/sources/postgresql/">PostgreSQL</a>
+            <a class="related-pill" href="/sources/clickhouse/">ClickHouse</a>
+            <a class="related-pill" href="/sources/duckdb/">DuckDB</a>
+            <a class="related-pill" href="/sources/parquet-csv/">Parquet, CSV &amp; Excel</a>
+            <a class="related-pill" href="/mcp/">Built-in MCP</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand" href="/" aria-label="rowwise home"
+            ><img
+              src="/assets/brand/rowwise-mark.svg"
+              alt=""
+              width="32"
+              height="32"
+            />rowwise</a
+          >
+          <div class="footer-links">
+            <a href="/#features">Product</a><a href="/mcp/">MCP</a
+            ><a href="/#sources">Sources</a><a href="/#pricing">Pricing</a
+            ><a href="/changelog/">Changelog</a
+            ><a href="mailto:support@rowwise.dev">Support</a
+            ><a
+              href="https://nayma.ai/roadmap"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Roadmap</a
+            ><a
+              href="https://github.com/nayma-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            ><a
+              href="https://x.com/nayma_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >X</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-legal"
+            >A product of <a href="https://nayma.ai/">NAYMA</a> · © 2026 NAYMA ·
+            <a href="https://nayma.ai/privacy">Privacy</a> ·
+            <a href="https://nayma.ai/terms">Terms</a></span
+          ><span
+            >Database and client names and logos belong to their respective
+            owners.</span
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

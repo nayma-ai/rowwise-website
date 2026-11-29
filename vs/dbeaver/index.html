@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rowwise vs DBeaver — Native SQL Client with AI &amp; Built-in MCP</title>
+    <meta name="description" content="Compare Rowwise and DBeaver: native Rust/Tauri desktop performance vs JVM/Eclipse, built-in local MCP server, Ask AI with evidence, local Parquet/CSV/Excel analysis, and transparent one-time pricing." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rowwise" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://rowwise.dev/vs/dbeaver/" />
+    <meta property="og:title" content="Rowwise vs DBeaver — Native SQL Client with AI &amp; Built-in MCP" />
+    <meta property="og:description" content="Compare Rowwise and DBeaver: native Rust/Tauri desktop performance vs JVM/Eclipse, built-in local MCP server, Ask AI with evidence, local Parquet/CSV/Excel analysis, and transparent one-time pricing." />
+    <meta property="og:image" content="https://rowwise.dev/assets/brand/rowwise-social-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rowwise logo and wordmark" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@nayma_ai" />
+    <meta name="twitter:title" content="Rowwise vs DBeaver — Native SQL Client with AI &amp; Built-in MCP" />
+    <meta name="twitter:description" content="Compare Rowwise and DBeaver: native Rust/Tauri desktop performance vs JVM/Eclipse, built-in local MCP server, Ask AI with evidence, local Parquet/CSV/Excel analysis, and transparent one-time pricing." />
+    <meta name="twitter:image" content="https://rowwise.dev/assets/brand/rowwise-x-card.png" />
+    <meta name="twitter:image:alt" content="Rowwise app icon" />
+    <meta name="theme-color" content="#09090A" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="NAYMA" />
+    <link rel="canonical" href="https://rowwise.dev/vs/dbeaver/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link rel="icon" type="image/svg+xml" href="/assets/brand/rowwise-mark.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("rowwise-theme");
+        } catch {}
+        document.documentElement.dataset.mode = ["light", "dark"].includes(saved)
+          ? saved
+          : matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-mono-latin-wght-normal.woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=592b56c03300" />
+    <script src="/subpage.js?v=d6a6d102d0e1" defer></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XNSVRXYFXT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-XNSVRXYFXT");
+    </script>
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@graph": [
+            {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                        {
+                              "@type": "ListItem",
+                              "position": 1,
+                              "name": "Rowwise",
+                              "item": "https://rowwise.dev/"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 2,
+                              "name": "Rowwise vs DBeaver",
+                              "item": "https://rowwise.dev/vs/dbeaver/"
+                        }
+                  ]
+            },
+            {
+                  "@type": "WebPage",
+                  "@id": "https://rowwise.dev/vs/dbeaver/#webpage",
+                  "url": "https://rowwise.dev/vs/dbeaver/",
+                  "name": "Rowwise vs DBeaver \u2014 Native SQL Client with AI & Built-in MCP",
+                  "description": "Compare Rowwise and DBeaver: native Rust/Tauri desktop performance vs JVM/Eclipse, built-in local MCP server, Ask AI with evidence, local Parquet/CSV/Excel analysis, and transparent one-time pricing.",
+                  "dateModified": "2026-11-29",
+                  "about": {
+                        "@type": "SoftwareApplication",
+                        "@id": "https://rowwise.dev/#software",
+                        "name": "Rowwise"
+                  },
+                  "publisher": {
+                        "@type": "Organization",
+                        "@id": "https://nayma.ai/#organization",
+                        "name": "NAYMA",
+                        "url": "https://nayma.ai/"
+                  }
+            },
+            {
+                  "@type": "FAQPage",
+                  "mainEntity": [
+                        {
+                              "@type": "Question",
+                              "name": "Does Rowwise require Java or manual JDBC driver downloads?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "No. Rowwise is a native desktop app built with Rust and Tauri with bundled engine adapters. Only Oracle requires Oracle Instant Client on your machine."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "Does Rowwise support both cloud warehouses and local files without an Enterprise tier?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Yes. Snowflake, BigQuery, ClickHouse, DuckDB, MongoDB, Redis, Amazon DynamoDB, and local Parquet/CSV/JSON/Excel files are included in both Personal and Pro plans."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "Can I bring my own AI key or run local models?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Yes. Use your own OpenAI, Anthropic, Google Gemini, OpenAI-compatible API, or local Ollama model with zero Rowwise AI markup."
+                              }
+                        }
+                  ]
+            }
+      ]
+}
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+    </svg>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="rowwise home"
+          ><img
+            src="/assets/brand/rowwise-mark.svg"
+            width="32"
+            height="32"
+            alt=""
+          />rowwise</a
+        >
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/mcp/">MCP</a></li>
+          <li><a href="/#sources">Sources</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="icon-button theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light theme"
+          >
+            <svg class="icon sun" aria-hidden="true"><use href="#i-sun" /></svg
+            ><svg class="icon moon" aria-hidden="true">
+              <use href="#i-moon" />
+            </svg></button
+          ><a class="btn btn-primary btn-small" href="/#download">Download</a
+          ><button
+            class="icon-button mobile-toggle"
+            id="mobile-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" tabindex="-1">
+      <section class="subpage-hero" aria-label="Introduction">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Rowwise</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Rowwise vs DBeaver</span>
+          </nav>
+          <span class="eyebrow">Comparison · Desktop Database Clients</span>
+          <h1>Rowwise vs DBeaver<br /><span class="accent">Lightweight, focused, and MCP-native.</span></h1>
+          <p class="section-lede">DBeaver is a long-standing JVM-based database tool with broad JDBC driver coverage and a free Community Edition. Rowwise is a focused, lightweight native desktop workspace (Tauri + Rust) designed for speed, AI-assisted SQL, Ask answers backed by evidence, and built-in local MCP.</p>
+          <div class="ctas subpage-ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+              Try Rowwise free (14 days)
+            </a>
+            <a class="btn" href="/mcp/">Explore built-in MCP</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="wrap">
+          <h2>Side-by-side overview</h2>
+          <div class="compare-scroll">
+            <table class="compare-table">
+              <caption class="sr-only">Feature and workflow comparison between Rowwise and DBeaver</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Area</th>
+                  <th scope="col" class="compare-rowwise">Rowwise</th>
+                  <th scope="col">DBeaver</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Desktop architecture</th>
+                  <td class="compare-rowwise">Lightweight native desktop app (Rust / Tauri + Vue)</td>
+                  <td>Eclipse / JVM-based desktop application</td>
+                </tr>
+                <tr>
+                  <th scope="row">Connector setup</th>
+                  <td class="compare-rowwise">19 native adapters bundled—no manual JDBC driver downloads (Oracle requires Instant Client)</td>
+                  <td>Very wide JDBC driver catalog; drivers downloaded per engine</td>
+                </tr>
+                <tr>
+                  <th scope="row">Built-in local MCP server</th>
+                  <td class="compare-rowwise">Built in (17 tools over localhost HTTP, read-only default)</td>
+                  <td>Requires external MCP bridges or Enterprise tooling</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ask AI &amp; Business Knowledge</th>
+                  <td class="compare-rowwise">Built-in Ask with inline charts, saved YAML Knowledge definitions, and inspectable SQL (BYOK or Ollama)</td>
+                  <td>AI features vary by paid edition and configuration</td>
+                </tr>
+                <tr>
+                  <th scope="row">Local files</th>
+                  <td class="compare-rowwise">Opens CSV, Parquet, JSON/JSONL, and Excel (.xlsx) directly alongside databases</td>
+                  <td>File connectors vary by Community vs paid editions</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pricing model</th>
+                  <td class="compare-rowwise">14-day free trial; one-time Personal ($49) / Pro ($69) with lifetime updates through 31 Dec 2026</td>
+                  <td>Free open-source Community Edition; paid subscriptions for Pro/Enterprise</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="wrap">
+          <h2>Which one fits your workflow?</h2>
+          <div class="tool-groups">
+            <article class="tool-group compare-card-accent">
+              <h3>Choose Rowwise if…</h3>
+              <ul class="feature-list">
+                <li>You want a fast, clean native app without JVM memory overhead or crowded Eclipse menus.</li>
+                <li>You want bundled connectors for PostgreSQL, ClickHouse, DuckDB, Snowflake, BigQuery, MongoDB, Redis, DynamoDB, and local Parquet/CSV/Excel without chasing JDBC drivers.</li>
+                <li>You want Claude Code, Cursor, Codex, or OpenCode connected to your active databases through a built-in local MCP server.</li>
+                <li>You prefer a one-time license ($49 / $69 at launch with lifetime updates) over recurring Pro subscriptions.</li>
+              </ul>
+            </article>
+            <article class="tool-group">
+              <h3>Choose DBeaver if…</h3>
+              <ul class="feature-list">
+                <li>You need a completely free open-source database tool for non-commercial or basic SQL work (DBeaver Community Edition).</li>
+                <li>You rely on legacy or niche JDBC databases outside Rowwise’s 19 engines, or require visual ER diagramming across dozens of enterprise schemas.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="faq">
+        <div class="wrap faq-layout">
+          <div>
+            <h2>Common questions</h2>
+            <p class="section-lede">
+              Still deciding?
+              <a class="text-link" href="mailto:support@rowwise.dev">Ask us directly <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </p>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Does Rowwise require Java or manual JDBC driver downloads?</summary>
+              <p>No. Rowwise is a native desktop app built with Rust and Tauri with bundled engine adapters. Only Oracle requires Oracle Instant Client on your machine.</p>
+            </details>
+            <details>
+              <summary>Does Rowwise support both cloud warehouses and local files without an Enterprise tier?</summary>
+              <p>Yes. Snowflake, BigQuery, ClickHouse, DuckDB, MongoDB, Redis, Amazon DynamoDB, and local Parquet/CSV/JSON/Excel files are included in both Personal and Pro plans.</p>
+            </details>
+            <details>
+              <summary>Can I bring my own AI key or run local models?</summary>
+              <p>Yes. Use your own OpenAI, Anthropic, Google Gemini, OpenAI-compatible API, or local Ollama model with zero Rowwise AI markup.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section download">
+        <div class="wrap">
+          <img class="download-mark" src="/assets/brand/rowwise-mark.svg" width="56" height="56" alt="" />
+          <h2>Try Rowwise on your own databases</h2>
+          <p class="section-lede">14-day free trial on macOS, Windows, and Linux. No card required.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+              Download Rowwise
+            </a>
+            <a class="btn" href="/#pricing">View one-time pricing</a>
+          </div>
+          <div class="related-strip" aria-label="More comparisons and guides">
+            <span class="related-label">Compare &amp; explore:</span>
+            <a class="related-pill" href="/vs/tableplus/">Rowwise vs TablePlus</a>
+            <a class="related-pill" href="/vs/datagrip/">Rowwise vs DataGrip</a>
+            <a class="related-pill" href="/sources/postgresql/">PostgreSQL</a>
+            <a class="related-pill" href="/mcp/">Built-in MCP</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand" href="/" aria-label="rowwise home"
+            ><img
+              src="/assets/brand/rowwise-mark.svg"
+              alt=""
+              width="32"
+              height="32"
+            />rowwise</a
+          >
+          <div class="footer-links">
+            <a href="/#features">Product</a><a href="/mcp/">MCP</a
+            ><a href="/#sources">Sources</a><a href="/#pricing">Pricing</a
+            ><a href="/changelog/">Changelog</a
+            ><a href="mailto:support@rowwise.dev">Support</a
+            ><a
+              href="https://nayma.ai/roadmap"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Roadmap</a
+            ><a
+              href="https://github.com/nayma-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            ><a
+              href="https://x.com/nayma_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >X</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-legal"
+            >A product of <a href="https://nayma.ai/">NAYMA</a> · © 2026 NAYMA ·
+            <a href="https://nayma.ai/privacy">Privacy</a> ·
+            <a href="https://nayma.ai/terms">Terms</a></span
+          ><span
+            >Product names and trademarks belong to their respective
+            owners.</span
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
