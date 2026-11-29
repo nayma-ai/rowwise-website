@@ -61,9 +61,10 @@
 
 - [Rowwise Homepage](https://rowwise.dev/): Product overview, Ask demo video, MCP setup, 19 connectors + files, pricing, FAQ, and desktop downloads
 - [Rowwise MCP Server Guide](https://rowwise.dev/mcp/): Client setup commands for Claude Code, Codex, Cursor, OpenCode, and VS Code, plus all 17 built-in MCP tools and local security guardrails
-- [Rowwise Guides Hub](https://rowwise.dev/guides/): Directory of MCP tutorials, offline AI SQL workflows, 13 database connector guides, and desktop client comparisons
+- [Rowwise Guides Hub](https://rowwise.dev/guides/): Directory of MCP tutorials, offline AI SQL workflows, all 18 database & file connector guides (19 engines + files), and desktop client comparisons
 - [Connect Claude Code to PostgreSQL with Local MCP](https://rowwise.dev/guides/claude-code-postgres-mcp/): Step-by-step walkthrough for read-only Postgres/Neon/Supabase MCP access in Claude Code
 - [Connect Cursor to Databases with Local MCP](https://rowwise.dev/guides/cursor-mcp-database/): Configure .cursor/mcp.json once with Rowwise's local HTTP MCP server for read-only access across 19 database engines
+- [Connect Codex, OpenCode & VS Code to Databases via Local MCP](https://rowwise.dev/guides/codex-opencode-mcp/): Register Rowwise's stateless Streamable HTTP MCP server in Codex CLI, opencode.json, or .vscode/mcp.json with zero passwords in config files
 - [Private AI SQL Offline with Ollama](https://rowwise.dev/guides/local-ai-sql-ollama/): Run AI SQL drafting and Ask answers 100% locally via Ollama without cloud API keys or row uploads
 - [Query Parquet, CSV & Excel Files with SQL on macOS](https://rowwise.dev/guides/query-parquet-csv-macos/): Open and query local flat files offline without Python boilerplate
 - [Rowwise PostgreSQL Guide](https://rowwise.dev/sources/postgresql/): PostgreSQL, Neon, Supabase, RDS/Aurora, OpenSSH tunnels, schema diff, diagnostics, and MCP
@@ -75,9 +76,14 @@
 - [Rowwise DuckDB Guide](https://rowwise.dev/sources/duckdb/): Local .duckdb analytics, offline workflows, transactions, Arrow exports, and MCP
 - [Rowwise Snowflake Guide](https://rowwise.dev/sources/snowflake/): Snowflake cloud warehouse SQL, Business Ask with evidence, and bounded read-only MCP
 - [Rowwise BigQuery Guide](https://rowwise.dev/sources/bigquery/): Google BigQuery ADC authentication, exact scalar/nested values, Ask AI, and MCP
+- [Rowwise Amazon Redshift Guide](https://rowwise.dev/sources/redshift/): Read-only Preview Amazon Redshift Data API client for provisioned clusters & Serverless workgroups with Secrets Manager auth and MCP
+- [Rowwise Databricks SQL Guide](https://rowwise.dev/sources/databricks/): Read-only Preview Databricks SQL Statement Execution API client with PAT auth, catalog/schema scoping, and MCP
+- [Rowwise Trino Guide](https://rowwise.dev/sources/trino/): Read-only Preview Trino direct HTTPS JSON client with catalog/schema scoping, continuation safety, and MCP
 - [Rowwise MongoDB Guide](https://rowwise.dev/sources/mongodb/): Canonical Extended JSON document editor, conflict checks, planner Explain, and MCP
 - [Rowwise Redis Guide](https://rowwise.dev/sources/redis/): Safe key inspection, WATCH/MULTI/EXEC checked edits, hex binary view, and MCP
 - [Rowwise Amazon DynamoDB Guide](https://rowwise.dev/sources/dynamodb/): Read-only macOS-qualified DynamoDB client with key-aware Query/GetItem, opt-in Scan, and MCP
+- [Rowwise Elasticsearch & OpenSearch Guide](https://rowwise.dev/sources/elasticsearch-opensearch/): Read-only Preview native Search DSL client with concrete index scoping, verified TLS, _source inspection, and MCP
+- [Rowwise libSQL & Turso Guide](https://rowwise.dev/sources/libsql-turso/): Read-only Preview remote Hrana HTTP v2 client with token auth, SQLite-dialect Ask AI, and MCP
 - [Rowwise Parquet, CSV & Excel Guide](https://rowwise.dev/sources/parquet-csv/): Query local .parquet, .csv, .json, .jsonl, and .xlsx files as versioned read-only connections
 - [Rowwise vs TablePlus](https://rowwise.dev/vs/tableplus/): Workflow, MCP, Ask AI, and licensing comparison
 - [Rowwise vs DBeaver](https://rowwise.dev/vs/dbeaver/): Native Rust/Tauri footprint, bundled connectors, MCP, and pricing comparison
