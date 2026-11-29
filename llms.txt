@@ -61,10 +61,15 @@
 
 - [Rowwise Homepage](https://rowwise.dev/): Product overview, Ask demo video, MCP setup, 19 connectors + files, pricing, FAQ, and desktop downloads
 - [Rowwise MCP Server Guide](https://rowwise.dev/mcp/): Client setup commands for Claude Code, Codex, Cursor, OpenCode, and VS Code, plus all 17 built-in MCP tools and local security guardrails
+- [Rowwise Guides Hub](https://rowwise.dev/guides/): Directory of MCP tutorials, offline AI SQL workflows, 13 database connector guides, and desktop client comparisons
 - [Connect Claude Code to PostgreSQL with Local MCP](https://rowwise.dev/guides/claude-code-postgres-mcp/): Step-by-step walkthrough for read-only Postgres/Neon/Supabase MCP access in Claude Code
+- [Connect Cursor to Databases with Local MCP](https://rowwise.dev/guides/cursor-mcp-database/): Configure .cursor/mcp.json once with Rowwise's local HTTP MCP server for read-only access across 19 database engines
+- [Private AI SQL Offline with Ollama](https://rowwise.dev/guides/local-ai-sql-ollama/): Run AI SQL drafting and Ask answers 100% locally via Ollama without cloud API keys or row uploads
 - [Query Parquet, CSV & Excel Files with SQL on macOS](https://rowwise.dev/guides/query-parquet-csv-macos/): Open and query local flat files offline without Python boilerplate
 - [Rowwise PostgreSQL Guide](https://rowwise.dev/sources/postgresql/): PostgreSQL, Neon, Supabase, RDS/Aurora, OpenSSH tunnels, schema diff, diagnostics, and MCP
 - [Rowwise MySQL & MariaDB Guide](https://rowwise.dev/sources/mysql/): MySQL 8+, MariaDB, RDS/Aurora, InnoDB staged edits, sessions, and MCP
+- [Rowwise SQL Server Guide](https://rowwise.dev/sources/sql-server/): Native TDS SQL Server & Azure SQL client with SHOWPLAN_XML, staged edits, sessions, and MCP
+- [Rowwise Oracle Guide](https://rowwise.dev/sources/oracle/): Oracle Database desktop client via Oracle Instant Client with DBMS_XPLAN, sessions, and MCP
 - [Rowwise SQLite Guide](https://rowwise.dev/sources/sqlite/): Local .sqlite/.db files offline, schema diff, foreign-key MCP, and Ollama
 - [Rowwise ClickHouse Guide](https://rowwise.dev/sources/clickhouse/): ClickHouse HTTP interface, EXPLAIN PLAN, explicit write review, streaming exports, and MCP
 - [Rowwise DuckDB Guide](https://rowwise.dev/sources/duckdb/): Local .duckdb analytics, offline workflows, transactions, Arrow exports, and MCP
@@ -72,6 +77,7 @@
 - [Rowwise BigQuery Guide](https://rowwise.dev/sources/bigquery/): Google BigQuery ADC authentication, exact scalar/nested values, Ask AI, and MCP
 - [Rowwise MongoDB Guide](https://rowwise.dev/sources/mongodb/): Canonical Extended JSON document editor, conflict checks, planner Explain, and MCP
 - [Rowwise Redis Guide](https://rowwise.dev/sources/redis/): Safe key inspection, WATCH/MULTI/EXEC checked edits, hex binary view, and MCP
+- [Rowwise Amazon DynamoDB Guide](https://rowwise.dev/sources/dynamodb/): Read-only macOS-qualified DynamoDB client with key-aware Query/GetItem, opt-in Scan, and MCP
 - [Rowwise Parquet, CSV & Excel Guide](https://rowwise.dev/sources/parquet-csv/): Query local .parquet, .csv, .json, .jsonl, and .xlsx files as versioned read-only connections
 - [Rowwise vs TablePlus](https://rowwise.dev/vs/tableplus/): Workflow, MCP, Ask AI, and licensing comparison
 - [Rowwise vs DBeaver](https://rowwise.dev/vs/dbeaver/): Native Rust/Tauri footprint, bundled connectors, MCP, and pricing comparison

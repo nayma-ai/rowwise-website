@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Private AI SQL &amp; Database Answers Offline with Ollama — Rowwise</title>
+    <meta
+      name="description"
+      content="Run AI-assisted SQL and Ask business answers completely offline on macOS, Windows, and Linux by pairing Rowwise with local Ollama models—zero cloud API calls or row uploads."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Rowwise" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:url"
+      content="https://rowwise.dev/guides/local-ai-sql-ollama/"
+    />
+    <meta
+      property="og:title"
+      content="Private AI SQL &amp; Database Answers Offline with Ollama — Rowwise"
+    />
+    <meta
+      property="og:description"
+      content="Keep prompts, schemas, and query results 100% on your machine by connecting Rowwise to local Ollama models—with zero AI markup."
+    />
+    <meta
+      property="og:image"
+      content="https://rowwise.dev/assets/brand/rowwise-social-card.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rowwise logo and wordmark" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@nayma_ai" />
+    <meta
+      name="twitter:title"
+      content="Offline AI SQL &amp; Business Answers with Rowwise + Ollama"
+    />
+    <meta
+      name="twitter:description"
+      content="Pair Rowwise with local Ollama models for private, offline AI SQL drafting and Ask answers across local databases and files."
+    />
+    <meta
+      name="twitter:image"
+      content="https://rowwise.dev/assets/brand/rowwise-x-card.png"
+    />
+    <meta name="twitter:image:alt" content="Rowwise app icon" />
+    <meta name="theme-color" content="#09090A" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="NAYMA" />
+    <link
+      rel="canonical"
+      href="https://rowwise.dev/guides/local-ai-sql-ollama/"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/brand/rowwise-mark.svg"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="/assets/brand/icon-48.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/assets/brand/icon-192.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/brand/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("rowwise-theme");
+        } catch {}
+        document.documentElement.dataset.mode = ["light", "dark"].includes(
+          saved,
+        )
+          ? saved
+          : matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+      })();
+    </script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/geist-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/geist-mono-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles.css?v=5a2de56139c5" />
+    <script src="/subpage.js?v=d6a6d102d0e1" defer></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-XNSVRXYFXT"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-XNSVRXYFXT");
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Rowwise",
+                "item": "https://rowwise.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://rowwise.dev/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Offline AI SQL with Ollama",
+                "item": "https://rowwise.dev/guides/local-ai-sql-ollama/"
+              }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "headline": "Private AI SQL & Database Answers Offline with Ollama",
+            "description": "How to configure Rowwise with local Ollama models so AI SQL drafting and Ask answers run completely locally without cloud API calls.",
+            "url": "https://rowwise.dev/guides/local-ai-sql-ollama/",
+            "image": "https://rowwise.dev/assets/brand/rowwise-social-card.png",
+            "datePublished": "2026-11-29",
+            "dateModified": "2026-11-29",
+            "author": {
+              "@type": "Organization",
+              "@id": "https://nayma.ai/#organization",
+              "name": "NAYMA",
+              "url": "https://nayma.ai/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://nayma.ai/#organization",
+              "name": "NAYMA",
+              "url": "https://nayma.ai/"
+            }
+          },
+          {
+            "@type": "HowTo",
+            "name": "Set up private offline AI SQL in Rowwise using Ollama",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Install Ollama and pull a local model",
+                "text": "Run Ollama locally on your machine and pull a SQL-capable model (for example qwen2.5-coder or llama3.1)."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Select Ollama in Rowwise AI Settings",
+                "text": "Open Settings → AI in Rowwise, choose Ollama as your provider, point to your local Ollama endpoint, and pick your installed model."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Connect local databases or files",
+                "text": "Open SQLite, DuckDB, Parquet/CSV/Excel files, or a local PostgreSQL/MySQL server."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "Draft SQL and run Ask offline",
+                "text": "Use Query AI to draft, explain, or repair SQL and Ask to get charts with inspectable SQL—without sending prompts or schemas to any cloud API."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does Rowwise work completely offline after activation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. After initial online license activation, Rowwise verifies your signed license locally. Local databases, local files, and local Ollama models all run without internet access."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does Rowwise send when I use a cloud AI provider instead?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Built-in AI sends only your prompt, relevant schema metadata, and applicable saved Knowledge definitions to your chosen provider—query result rows stay out of that AI flow."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+    </svg>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="rowwise home"
+          ><img
+            src="/assets/brand/rowwise-mark.svg"
+            width="32"
+            height="32"
+            alt=""
+          />rowwise</a
+        >
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/mcp/">MCP</a></li>
+          <li><a href="/#sources">Sources</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="icon-button theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light theme"
+          >
+            <svg class="icon sun" aria-hidden="true"><use href="#i-sun" /></svg
+            ><svg class="icon moon" aria-hidden="true">
+              <use href="#i-moon" />
+            </svg></button
+          ><a class="btn btn-primary btn-small" href="/#download">Download</a
+          ><button
+            class="icon-button mobile-toggle"
+            id="mobile-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <section class="subpage-hero" aria-label="Introduction">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Rowwise</a>
+            <span aria-hidden="true">/</span>
+            <a href="/guides/">Guides</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Offline AI SQL with Ollama</span>
+          </nav>
+          <span class="eyebrow">Guide · Local AI &amp; Privacy</span>
+          <h1>
+            Private AI SQL &amp; Ask answers<br /><span class="accent"
+              >100% offline with Ollama.</span
+            >
+          </h1>
+          <p class="section-lede">
+            Working with regulated schemas, client exports, or air-gapped
+            environments? Pair Rowwise with local Ollama models so prompts,
+            schema metadata, and results never leave your machine—with zero
+            per-token cloud charges.
+          </p>
+          <div class="spec-strip">
+            <span>Zero cloud API calls</span>
+            <span>Signed offline license verification</span>
+            <span>No Rowwise AI markup</span>
+            <span>Works with SQLite, DuckDB, Parquet &amp; local DBs</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="wrap guide-body">
+          <h2>Run Rowwise + Ollama locally</h2>
+          <ol class="guide-steps">
+            <li>
+              <h3>Start Ollama and pull a local model</h3>
+              <p>
+                Install Ollama and pull a model that fits your hardware’s memory
+                (for example a coding/SQL model):
+              </p>
+              <div class="setup-card guide-code-card">
+                <div class="setup-inner">
+                  <div class="setup-title">
+                    <span>Ollama CLI</span>
+                    <button
+                      type="button"
+                      class="copy-button"
+                      data-copy-target="guide-ollama-cmd"
+                      data-copy-status="guide-ollama-status"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                  <pre><code id="guide-ollama-cmd">ollama pull qwen2.5-coder:7b</code></pre>
+                  <p
+                    class="copy-status"
+                    id="guide-ollama-status"
+                    role="status"
+                    aria-live="polite"
+                  ></p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <h3>Configure Ollama in Rowwise AI Settings</h3>
+              <p>
+                Open <strong>Settings → AI</strong> in Rowwise (or click Ask’s
+                configuration shortcut), choose <strong>Ollama</strong>, confirm
+                your local Ollama URL, and select the pulled model.
+              </p>
+            </li>
+            <li>
+              <h3>Connect local databases or files</h3>
+              <p>
+                Open local <a class="text-link" href="/sources/duckdb/">DuckDB</a>
+                or <a class="text-link" href="/sources/sqlite/">SQLite</a> files,
+                import
+                <a class="text-link" href="/sources/parquet-csv/"
+                  >Parquet, CSV, JSON, or Excel</a
+                >
+                snapshots, or connect to a local/VPN PostgreSQL, MySQL, or SQL
+                Server instance.
+              </p>
+            </li>
+            <li>
+              <h3>Draft SQL and review every query locally</h3>
+              <p>
+                In <strong>Query</strong>, ask your local model to draft,
+                explain, or repair SQL and always review the diff before
+                running. In <strong>Ask</strong>, ground local answers with
+                saved YAML <strong>Knowledge</strong> definitions so metric
+                formulas remain consistent and auditable.
+              </p>
+            </li>
+          </ol>
+
+          <div class="guide-callout">
+            <h3>Prefer cloud models when you’re online?</h3>
+            <p>
+              Rowwise also supports your own OpenAI, Anthropic, Google Gemini,
+              and OpenAI-compatible API keys with zero markup. Even with cloud
+              providers, Rowwise’s built-in AI sends only your question,
+              relevant schema metadata, and saved definitions—never query result
+              rows.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section download">
+        <div class="wrap">
+          <img
+            class="download-mark"
+            src="/assets/brand/rowwise-mark.svg"
+            width="56"
+            height="56"
+            alt=""
+          />
+          <h2>Keep your database workspace local</h2>
+          <p class="section-lede">
+            14-day free trial on macOS, Windows, and Linux. One-time licenses
+            from $49 with offline verification after activation.
+          </p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-download" />
+              </svg>
+              Download Rowwise
+            </a>
+            <a class="btn" href="/guides/">Browse all guides</a>
+          </div>
+          <div class="related-strip" aria-label="Related guides">
+            <span class="related-label">Related:</span>
+            <a class="related-pill" href="/sources/duckdb/">DuckDB</a>
+            <a class="related-pill" href="/sources/sqlite/">SQLite</a>
+            <a class="related-pill" href="/guides/query-parquet-csv-macos/"
+              >Query Parquet &amp; CSV on macOS</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand" href="/" aria-label="rowwise home"
+            ><img
+              src="/assets/brand/rowwise-mark.svg"
+              alt=""
+              width="32"
+              height="32"
+            />rowwise</a
+          >
+          <div class="footer-links">
+            <a href="/#features">Product</a><a href="/mcp/">MCP</a
+            ><a href="/#sources">Sources</a><a href="/#pricing">Pricing</a
+            ><a href="/guides/">Guides</a><a href="/changelog/">Changelog</a
+            ><a href="mailto:support@rowwise.dev">Support</a
+            ><a
+              href="https://nayma.ai/roadmap"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Roadmap</a
+            ><a
+              href="https://github.com/nayma-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            ><a
+              href="https://x.com/nayma_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >X</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-legal"
+            >A product of <a href="https://nayma.ai/">NAYMA</a> · © 2026 NAYMA ·
+            <a href="https://nayma.ai/privacy">Privacy</a> ·
+            <a href="https://nayma.ai/terms">Terms</a></span
+          ><span
+            >Database and client names and logos belong to their respective
+            owners.</span
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
