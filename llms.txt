@@ -67,6 +67,8 @@
 - [Connect Codex, OpenCode & VS Code to Databases via Local MCP](https://rowwise.dev/guides/codex-opencode-mcp/): Register Rowwise's stateless Streamable HTTP MCP server in Codex CLI, opencode.json, or .vscode/mcp.json with zero passwords in config files
 - [Private AI SQL Offline with Ollama](https://rowwise.dev/guides/local-ai-sql-ollama/): Run AI SQL drafting and Ask answers 100% locally via Ollama without cloud API keys or row uploads
 - [Query Parquet, CSV & Excel Files with SQL on macOS](https://rowwise.dev/guides/query-parquet-csv-macos/): Open and query local flat files offline without Python boilerplate
+- [PostgreSQL OpenSSH Tunnels & mTLS Guide](https://rowwise.dev/guides/ssh-tunnel-postgres/): Configure OpenSSH stdio forwarding and PKCS#12 client certificates for PostgreSQL with fail-closed host keys and zero local listening ports
+- [PostgreSQL & SQLite Schema Diff & Migration Drafts](https://rowwise.dev/guides/schema-diff-postgres-sqlite/): Compare table structures side by side and review conservative additive SQL migration drafts without auto-executing DDL
 - [Rowwise PostgreSQL Guide](https://rowwise.dev/sources/postgresql/): PostgreSQL, Neon, Supabase, RDS/Aurora, OpenSSH tunnels, schema diff, diagnostics, and MCP
 - [Rowwise MySQL & MariaDB Guide](https://rowwise.dev/sources/mysql/): MySQL 8+, MariaDB, RDS/Aurora, InnoDB staged edits, sessions, and MCP
 - [Rowwise SQL Server Guide](https://rowwise.dev/sources/sql-server/): Native TDS SQL Server & Azure SQL client with SHOWPLAN_XML, staged edits, sessions, and MCP
@@ -88,6 +90,9 @@
 - [Rowwise vs TablePlus](https://rowwise.dev/vs/tableplus/): Workflow, MCP, Ask AI, and licensing comparison
 - [Rowwise vs DBeaver](https://rowwise.dev/vs/dbeaver/): Native Rust/Tauri footprint, bundled connectors, MCP, and pricing comparison
 - [Rowwise vs DataGrip](https://rowwise.dev/vs/datagrip/): One-time licensing, lightweight startup, Ask AI, and MCP comparison
+- [Rowwise vs pgAdmin 4](https://rowwise.dev/vs/pgadmin/): Native Rust/Tauri PostgreSQL client vs browser-based UI, multi-engine coverage, Ask AI, and MCP comparison
+- [Rowwise vs Beekeeper Studio](https://rowwise.dev/vs/beekeeper-studio/): Native Rust/Tauri footprint vs Electron, all-connectors one-time pricing, local files, and MCP comparison
+- [Rowwise vs Sequel Ace](https://rowwise.dev/vs/sequel-ace/): Cross-platform MySQL/MariaDB + 17 additional engines, Ask AI, and MCP comparison
 - [Rowwise Changelog](https://rowwise.dev/changelog/): Desktop release notes for 1.0.6 and earlier versions
 - [NAYMA](https://nayma.ai/): Parent company behind Rowwise
 - [NAYMA Product Roadmap](https://nayma.ai/roadmap): Ecosystem product direction
