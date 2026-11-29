@@ -19,6 +19,7 @@
       content="Explore your databases, get AI answers backed by rows and SQL, and connect your coding assistant through built-in MCP."
     />
     <meta property="og:site_name" content="Rowwise" />
+    <meta property="og:locale" content="en_US" />
     <meta
       property="og:image"
       content="https://rowwise.dev/assets/brand/rowwise-social-card.png"
@@ -28,6 +29,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Rowwise logo and wordmark" />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@nayma_ai" />
     <meta name="twitter:title" content="Rowwise | Desktop database client" />
     <meta
       name="twitter:description"
@@ -42,11 +44,30 @@
     <meta name="color-scheme" content="dark light" />
     <meta name="author" content="NAYMA" />
     <link rel="canonical" href="https://rowwise.dev/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
     <link
       rel="icon"
       type="image/svg+xml"
       href="assets/brand/rowwise-mark.svg"
     />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="assets/brand/icon-48.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="assets/brand/icon-192.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="assets/brand/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
     <script>
       (() => {
         let saved;
@@ -65,13 +86,192 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;550;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=57828794ecbf" />
+    <link rel="stylesheet" href="styles.css?v=7393396e74d6" />
     <script src="script.js?v=ddb3c05d4f6e" defer></script>
     <script src="billing-config.js?v=92ca0e8623fe" defer></script>
     <script src="checkout.js?v=a35e40710782" defer></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-XNSVRXYFXT"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-XNSVRXYFXT");
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://nayma.ai/#organization",
+            "name": "NAYMA",
+            "url": "https://nayma.ai/",
+            "logo": "https://nayma.ai/icon-512.png",
+            "email": "support@rowwise.dev",
+            "sameAs": [
+              "https://x.com/nayma_ai",
+              "https://github.com/nayma-ai",
+              "https://www.linkedin.com/company/nayma-ai/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://rowwise.dev/#website",
+            "url": "https://rowwise.dev/",
+            "name": "Rowwise",
+            "publisher": {
+              "@id": "https://nayma.ai/#organization"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://rowwise.dev/#software",
+            "name": "Rowwise",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Database Client & AI Data Workspace",
+            "operatingSystem": "macOS, Windows, Linux",
+            "softwareVersion": "1.0.6",
+            "url": "https://rowwise.dev/",
+            "downloadUrl": "https://rowwise.dev/#download",
+            "image": "https://rowwise.dev/assets/brand/rowwise-social-card.png",
+            "description": "Browse databases, write SQL with AI, inspect the evidence behind Ask answers, and connect AI coding tools like Claude Code, Cursor, OpenCode, and Codex through a built-in local MCP server.",
+            "featureList": [
+              "19 database connectors including PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, SQLite, ClickHouse, DuckDB, Snowflake, BigQuery, MongoDB, Redis, and Amazon DynamoDB",
+              "Local CSV, Parquet, JSON, JSONL, and Excel (.xlsx) file browsing",
+              "Ask AI with charts, supporting rows, and inspectable SQL",
+              "AI-assisted SQL drafting, formatting, explanation, error fixes, and execution plans",
+              "SQL scripts with per-statement results, named parameters, and persistent session transactions",
+              "Built-in local HTTP MCP server for Claude Code, Cursor, OpenCode, Codex, and VS Code"
+            ],
+            "author": {
+              "@id": "https://nayma.ai/#organization"
+            },
+            "publisher": {
+              "@id": "https://nayma.ai/#organization"
+            },
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Rowwise Personal (2 devices, launch pricing with lifetime updates through 31 Dec 2026)",
+                "price": "49",
+                "priceCurrency": "USD",
+                "priceValidUntil": "2026-12-31",
+                "availability": "https://schema.org/InStock",
+                "url": "https://rowwise.dev/#pricing"
+              },
+              {
+                "@type": "Offer",
+                "name": "Rowwise Pro (5 devices, launch pricing with lifetime updates through 31 Dec 2026)",
+                "price": "69",
+                "priceCurrency": "USD",
+                "priceValidUntil": "2026-12-31",
+                "availability": "https://schema.org/InStock",
+                "url": "https://rowwise.dev/#pricing"
+              }
+            ]
+          },
+          {
+            "@type": "VideoObject",
+            "@id": "https://rowwise.dev/#ask-demo-video",
+            "name": "Rowwise Ask AI walkthrough with supporting rows and SQL",
+            "description": "12-second walkthrough showing Rowwise AI turn a plain-language question into a chart with supporting rows and SQL.",
+            "thumbnailUrl": "https://rowwise.dev/assets/demos/ask-with-evidence.jpg",
+            "contentUrl": "https://rowwise.dev/assets/demos/ask-with-evidence.mp4",
+            "uploadDate": "2026-11-29",
+            "duration": "PT12S",
+            "publisher": {
+              "@id": "https://nayma.ai/#organization"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://rowwise.dev/#faq-schema",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Which sources are in Preview?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "libSQL / Turso, Elasticsearch, OpenSearch, Amazon Redshift, Databricks and Trino are read-only Preview connectors. Amazon DynamoDB read-only support was qualified on macOS. Capabilities vary by engine."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the MCP server work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Connect a source in Rowwise, then enable the server in Settings -> MCP. Add its local HTTP endpoint to your compatible client. It exposes currently connected sources, discovered schemas, bounded reads and query tools. It starts off each time Rowwise opens and is read-only by default. Write tools require explicit opt-in, and saved read-only connections remain protected."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can my AI assistant see?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Rowwise's built-in AI sends your prompt, relevant schema metadata and applicable saved definitions to your configured provider, without query result rows. MCP is different: its tools return schema and query results to your connected client. That client may send them to its model provider. Credentials remain managed by Rowwise."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can AI change my database?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ask uses read-only queries. AI changes in the Query editor are drafts you review and run yourself. MCP is read-only by default; enabling write/delete tools lets clients make supported changes without per-query approval. Saved read-only mode still applies."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I connect Neon or Supabase?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Use the PostgreSQL connection type with your provider's host, database and credentials. Neon and Supabase are PostgreSQL-compatible services, rather than separate query engines."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need an AI subscription?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "AI features use your own OpenAI, Anthropic, Gemini or compatible API key, or a local model through Ollama. Provider charges are separate; Rowwise adds no AI markup. Non-AI database workflows work without an AI key. Built-in AI uses relevant schema and saved business definitions. Query result rows stay out of that AI flow."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens after the 14-day trial?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A license key is required to reopen your workspace. Your connections, saved queries and history remain on your computer. Personal (two devices) and Pro (five devices) are one-time licenses for one person. Until 31 December 2026 they cost $49 and $69 and include lifetime updates, with no renewal. From 1 January 2027 the prices are $79 and $99 with 12 months of updates; your last eligible version keeps working afterward."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does offline use include?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "First activation requires an internet connection. After activation, the signed license can be verified locally. Work with local databases and files offline; cloud AI providers and remote databases need their own network access. A local Ollama model is an option for AI without a cloud provider."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which platforms can I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Rowwise 1.0.6 for macOS is signed, notarized, and runs on Apple silicon and Intel. Desktop downloads also include an unsigned Windows x64 installer and a Linux x86-64 AppImage tested on Ubuntu 24.04."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -181,7 +381,7 @@
       </div>
     </nav>
     <main id="main" tabindex="-1">
-      <header class="hero" id="ai">
+      <section class="hero" id="ai" aria-label="Introduction">
         <div class="wrap hero-layout">
           <div class="hero-copy">
             <h1>
@@ -236,7 +436,7 @@
             </figcaption>
           </figure>
         </div>
-      </header>
+      </section>
       <section class="page-section" id="features">
         <div class="wrap">
           <h2>Tools for database development</h2>
@@ -474,7 +674,7 @@
               >
                 Analytics</button
               ><button type="button" data-filter="nosql" aria-pressed="false">
-                NoSQL & search</button
+                NoSQL &amp; search</button
               ><button type="button" data-filter="remote" aria-pressed="false">
                 Remote SQLite</button
               ><button type="button" data-filter="files" aria-pressed="false">
@@ -497,7 +697,7 @@
               class="source-card"
               data-source="postgres"
               data-category="sql"
-              data-search="postgresql sql database"
+              data-search="postgresql postgres pg psql neon supabase rds aurora cloud sql database"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -517,7 +717,7 @@
               class="source-card"
               data-source="mysql"
               data-category="sql"
-              data-search="mysql sql database"
+              data-search="mysql rds aurora cloud sql planetscale sql database"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -557,7 +757,7 @@
               class="source-card"
               data-source="sqlserver"
               data-category="sql"
-              data-search="sql server sql database"
+              data-search="sql server mssql tsql t-sql azure sql database"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -577,7 +777,7 @@
               class="source-card"
               data-source="oracle"
               data-category="sql"
-              data-search="oracle instant client required"
+              data-search="oracle plsql instant client required sql database"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -597,7 +797,7 @@
               class="source-card"
               data-source="sqlite"
               data-category="sql"
-              data-search="sqlite local database file"
+              data-search="sqlite sqlite3 local database file"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -617,7 +817,7 @@
               class="source-card"
               data-source="clickhouse"
               data-category="analytics"
-              data-search="clickhouse analytics database"
+              data-search="clickhouse olap analytics database"
             >
               <span class="source-icon source-icon--dark" aria-hidden="true"
                 ><img
@@ -637,7 +837,7 @@
               class="source-card"
               data-source="duckdb"
               data-category="analytics"
-              data-search="duckdb local analytics database"
+              data-search="duckdb olap local analytics database"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -657,7 +857,7 @@
               class="source-card"
               data-source="snowflake"
               data-category="analytics"
-              data-search="snowflake cloud warehouse"
+              data-search="snowflake cloud warehouse analytics"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -677,7 +877,7 @@
               class="source-card"
               data-source="bigquery"
               data-category="analytics"
-              data-search="bigquery cloud warehouse"
+              data-search="bigquery bq gcp google cloud warehouse analytics"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -697,7 +897,7 @@
               class="source-card"
               data-source="redshift"
               data-category="analytics"
-              data-search="amazon redshift read-only warehouse"
+              data-search="amazon redshift aws read-only warehouse analytics"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -718,7 +918,7 @@
               class="source-card"
               data-source="databricks"
               data-category="analytics"
-              data-search="databricks read-only sql warehouse"
+              data-search="databricks spark read-only sql warehouse analytics"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -739,7 +939,7 @@
               class="source-card"
               data-source="trino"
               data-category="analytics"
-              data-search="trino read-only distributed sql"
+              data-search="trino presto read-only distributed sql analytics"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -760,7 +960,7 @@
               class="source-card"
               data-source="mongodb"
               data-category="nosql"
-              data-search="mongodb document database"
+              data-search="mongodb mongo nosql document database"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -780,7 +980,7 @@
               class="source-card"
               data-source="redis"
               data-category="nosql"
-              data-search="redis key-value database"
+              data-search="redis kv cache valkey key-value nosql database"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -800,7 +1000,7 @@
               class="source-card"
               data-source="dynamodb"
               data-category="nosql"
-              data-search="amazon dynamodb read-only · macos qualified"
+              data-search="amazon dynamodb aws nosql read-only · macos qualified"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -821,7 +1021,7 @@
               class="source-card"
               data-source="elasticsearch"
               data-category="nosql"
-              data-search="elasticsearch read-only search"
+              data-search="elasticsearch elastic es read-only search"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -842,7 +1042,7 @@
               class="source-card"
               data-source="opensearch"
               data-category="nosql"
-              data-search="opensearch read-only search"
+              data-search="opensearch aws read-only search"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -906,7 +1106,7 @@
               class="source-card"
               data-source="file-parquet"
               data-category="files"
-              data-search="parquet columnar data files"
+              data-search="parquet arrow columnar data files"
             >
               <span class="source-icon source-icon--parquet" aria-hidden="true"
                 ><svg
@@ -928,7 +1128,7 @@
               class="source-card"
               data-source="file-json"
               data-category="files"
-              data-search="json jsonl structured records data files"
+              data-search="json jsonl ndjson structured records data files"
             >
               <span class="source-icon source-icon--json" aria-hidden="true"
                 ><svg
@@ -951,7 +1151,7 @@
               class="source-card"
               data-source="file-excel"
               data-category="files"
-              data-search="excel xlsx spreadsheet workbook worksheet files"
+              data-search="excel xlsx xls spreadsheet workbook worksheet files"
             >
               <span class="source-icon" aria-hidden="true"
                 ><img
@@ -1307,13 +1507,30 @@
           <div class="footer-links">
             <a href="#features">Product</a><a href="#mcp">MCP</a
             ><a href="#sources">Sources</a><a href="#pricing">Pricing</a
-            ><a href="mailto:support@rowwise.dev">Support</a>
+            ><a href="mailto:support@rowwise.dev">Support</a
+            ><a
+              href="https://nayma.ai/roadmap"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Roadmap</a
+            ><a
+              href="https://github.com/nayma-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            ><a
+              href="https://x.com/nayma_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >X</a
+            >
           </div>
         </div>
         <div class="footer-bottom">
-          <span
-            >A product of <a href="https://www.nayma.ai/">NAYMA</a> · © 2026
-            NAYMA</span
+          <span class="footer-legal"
+            >A product of <a href="https://nayma.ai/">NAYMA</a> · © 2026 NAYMA ·
+            <a href="https://nayma.ai/privacy">Privacy</a> ·
+            <a href="https://nayma.ai/terms">Terms</a></span
           ><span
             >Database and client names and logos belong to their respective
             owners.</span
