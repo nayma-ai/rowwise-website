@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compare PostgreSQL &amp; SQLite Table Schemas with Safe Migration Drafts — Rowwise</title>
+    <meta
+      name="description"
+      content="Compare table columns, keys, indexes, relationships, and full raw DDL across PostgreSQL and SQLite databases in Rowwise, and review additive migration drafts before running any SQL."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Rowwise" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:url"
+      content="https://rowwise.dev/guides/schema-diff-postgres-sqlite/"
+    />
+    <meta
+      property="og:title"
+      content="Compare PostgreSQL &amp; SQLite Table Schemas with Safe Migration Drafts — Rowwise"
+    />
+    <meta
+      property="og:description"
+      content="Inspect side-by-side table structure differences and open target-bound additive SQL migration drafts for PostgreSQL and SQLite without auto-executing DDL."
+    />
+    <meta
+      property="og:image"
+      content="https://rowwise.dev/assets/brand/rowwise-social-card.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rowwise logo and wordmark" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@nayma_ai" />
+    <meta
+      name="twitter:title"
+      content="Compare PostgreSQL &amp; SQLite Schemas with Safe Migration Drafts"
+    />
+    <meta
+      name="twitter:description"
+      content="Side-by-side table diff and reviewed additive SQL migration drafts for PostgreSQL and SQLite in Rowwise."
+    />
+    <meta
+      name="twitter:image"
+      content="https://rowwise.dev/assets/brand/rowwise-x-card.png"
+    />
+    <meta name="twitter:image:alt" content="Rowwise app icon" />
+    <meta name="theme-color" content="#09090A" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="NAYMA" />
+    <link
+      rel="canonical"
+      href="https://rowwise.dev/guides/schema-diff-postgres-sqlite/"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/brand/rowwise-mark.svg"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="/assets/brand/icon-48.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/assets/brand/icon-192.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/brand/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("rowwise-theme");
+        } catch {}
+        document.documentElement.dataset.mode = ["light", "dark"].includes(
+          saved,
+        )
+          ? saved
+          : matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+      })();
+    </script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/geist-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/geist-mono-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles.css?v=7445d18b9b59" />
+    <script src="/subpage.js?v=d6a6d102d0e1" defer></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-XNSVRXYFXT"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-XNSVRXYFXT");
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Rowwise",
+                "item": "https://rowwise.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://rowwise.dev/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Schema Diff & Migration Drafts",
+                "item": "https://rowwise.dev/guides/schema-diff-postgres-sqlite/"
+              }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "@id": "https://rowwise.dev/guides/schema-diff-postgres-sqlite/#article",
+            "headline": "Compare PostgreSQL & SQLite Table Schemas with Safe Migration Drafts",
+            "description": "Compare table columns, keys, indexes, relationships, and full raw DDL across PostgreSQL and SQLite databases in Rowwise, and review additive migration drafts before running any SQL.",
+            "datePublished": "2026-11-29",
+            "dateModified": "2026-11-29",
+            "author": {
+              "@type": "Organization",
+              "@id": "https://nayma.ai/#organization",
+              "name": "NAYMA",
+              "url": "https://nayma.ai/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://nayma.ai/#organization",
+              "name": "NAYMA",
+              "url": "https://nayma.ai/"
+            },
+            "mainEntityOfPage": "https://rowwise.dev/guides/schema-diff-postgres-sqlite/"
+          },
+          {
+            "@type": "HowTo",
+            "name": "Compare two PostgreSQL or SQLite tables and prepare a reviewed migration draft",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "name": "Choose the reference table in Explorer",
+                "text": "Right-click a table in your PostgreSQL or SQLite connection and select Compare structure… to set it as the reference."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Select the target connection and table",
+                "text": "Pick the target connection (such as staging vs production or two schemas) and table. Rowwise runs fresh bounded native metadata reads on both sides."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Inspect columns, constraints, and full raw DDL",
+                "text": "Review object kind, column order, keys, indexes, relationships, and expandable side-by-side raw DDL in the reference -> target direction."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Open the migration draft in a target-bound Query tab",
+                "text": "Prepare the draft to open eligible additive ADD COLUMN statements plus manual-review SQL comments in a new Query tab bound to the target—without executing DDL automatically."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Will Compare structure… ever run DDL or modify my target database automatically?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Comparing tables only performs read-only metadata inspection. Preparing a migration draft opens a new Query tab bound to the target connection for your review and never auto-executes SQL or commits open transactions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does Rowwise leave renames, drops, defaults, and type changes as manual-review comments?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Automatic rename inference, column drops, defaults, CHECK constraints, and type casts can corrupt production data if guessed wrong. Rowwise only emits executable ADD COLUMN statements for eligible trailing nullable columns and surfaces every other difference as explicit SQL comments."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which database engines support table structure comparison today?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Table structure comparison and conservative additive migration drafts are available for PostgreSQL and SQLite connections. Cross-engine tables can be inspected side by side without generating migration SQL."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+    </svg>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="rowwise home"
+          ><img
+            src="/assets/brand/rowwise-mark.svg"
+            width="32"
+            height="32"
+            alt=""
+          />rowwise</a
+        >
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/mcp/">MCP</a></li>
+          <li><a href="/#sources">Sources</a></li>
+          <li><a href="/guides/" aria-current="page">Guides</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="icon-button theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light theme"
+          >
+            <svg class="icon sun" aria-hidden="true"><use href="#i-sun" /></svg
+            ><svg class="icon moon" aria-hidden="true">
+              <use href="#i-moon" />
+            </svg></button
+          ><a class="btn btn-primary btn-small" href="/#download">Download</a
+          ><button
+            class="icon-button mobile-toggle"
+            id="mobile-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <section class="subpage-hero" aria-label="Introduction">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Rowwise</a>
+            <span aria-hidden="true">/</span>
+            <a href="/guides/">Guides</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Schema Diff &amp; Migration Drafts</span>
+          </nav>
+          <span class="eyebrow">Guide · PostgreSQL &amp; SQLite Explorer</span>
+          <h1>
+            Compare table schemas<br /><span class="accent"
+              >with conservative migration drafts.</span
+            >
+          </h1>
+          <p class="section-lede">
+            Spot schema drift between staging and production PostgreSQL schemas
+            or local SQLite files—without trusting blind auto-sync tools.
+            Rowwise runs fresh native metadata reads, shows full untruncated
+            DDL, and opens reviewed SQL drafts on your target connection.
+          </p>
+          <div class="spec-strip">
+            <span>PostgreSQL &amp; SQLite</span>
+            <span>Reference → Target direction</span>
+            <span>Full expandable raw DDL</span>
+            <span>Never auto-executes DDL</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="wrap guide-body">
+          <h2>How table structure comparison works</h2>
+          <ol class="guide-steps">
+            <li>
+              <h3>Start from your reference table in Explorer</h3>
+              <p>
+                Open your PostgreSQL or SQLite connections in Rowwise, then
+                select <strong>Compare structure…</strong> on the table you want
+                to treat as the reference schema.
+              </p>
+            </li>
+            <li>
+              <h3>Pick the target connection and table</h3>
+              <p>
+                Choose any target connection and table—whether across schemas in
+                the same PostgreSQL database, between staging and production, or
+                between two differently named SQLite tables. Rowwise runs fresh,
+                bounded native metadata reads on both sides instead of relying
+                on stale tree caches.
+              </p>
+            </li>
+            <li>
+              <h3>Review structural diffs &amp; full raw DDL side by side</h3>
+              <p>
+                Differences always flow in the
+                <strong>reference → target</strong> direction (so a “missing”
+                column exists in the reference and is absent from the target).
+                Inspect reported object kinds (including PostgreSQL partitioned
+                tables and SQLite FTS5/virtual tables), column order, keys,
+                indexes, relationships, and full expandable raw DDL.
+              </p>
+            </li>
+            <li>
+              <h3>Open a conservative migration draft in Query</h3>
+              <p>
+                Click <strong>Prepare migration draft</strong> to open a new
+                Query tab bound directly to the target connection. Eligible
+                trailing nullable columns (with exact types and no defaults,
+                generated/identity behavior, comments, or key/index/CHECK
+                dependencies) are emitted as validated
+                <code>ALTER TABLE … ADD COLUMN</code> statements; everything
+                else appears as escaped manual-review SQL comments:
+              </p>
+              <div class="setup-card guide-code-card">
+                <div class="setup-inner">
+                  <div class="setup-title">
+                    <span>Example target-bound migration draft</span>
+                  </div>
+                  <pre><code>-- Reference: staging.public.customers -> Target: prod.public.customers
+ALTER TABLE "public"."customers" ADD COLUMN "notes" text;
+
+-- Manual review required:
+-- - Column "status" default differs; inspect raw DDL before altering.
+-- - Index "customers_email_idx" is absent on target.</code></pre>
+                </div>
+              </div>
+              <p>
+                Creating the draft never discards staged edits, commits open
+                transactions, or runs SQL—you review and execute it explicitly
+                in Query when ready.
+              </p>
+            </li>
+          </ol>
+
+          <div class="guide-callout">
+            <h3>Why conservative drafts matter in production</h3>
+            <p>
+              Rowwise intentionally refuses to guess column renames, copy
+              arbitrary default expressions, or auto-generate destructive drops
+              and table rebuilds. Changing either connection, refreshing schema,
+              or disconnecting automatically invalidates stale previews so you
+              never run a draft built from outdated metadata.
+            </p>
+            <a class="text-link" href="/sources/postgresql/"
+              >Explore PostgreSQL workflows
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="faq">
+        <div class="wrap faq-layout">
+          <div>
+            <h2>Schema comparison FAQ</h2>
+            <p class="section-lede">
+              Have a question about schema diffs?
+              <a class="text-link" href="mailto:support@rowwise.dev"
+                >Talk to us
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg
+              ></a>
+            </p>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>
+                Will Compare structure… ever run DDL or modify my target
+                database automatically?
+              </summary>
+              <p>
+                No. Comparing tables only performs read-only metadata
+                inspection. Preparing a migration draft opens a new Query tab
+                bound to the target connection for your review and never
+                auto-executes SQL or commits open transactions.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Why does Rowwise leave renames, drops, defaults, and type
+                changes as manual-review comments?
+              </summary>
+              <p>
+                Automatic rename inference, column drops, defaults,
+                <code>CHECK</code> constraints, and type casts can corrupt
+                production data if guessed wrong. Rowwise only emits executable
+                <code>ADD COLUMN</code> statements for eligible trailing
+                nullable columns and surfaces every other difference as explicit
+                SQL comments.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Which database engines support table structure comparison today?
+              </summary>
+              <p>
+                Table structure comparison and conservative additive migration
+                drafts are available for PostgreSQL and SQLite connections.
+                Cross-engine tables can be inspected side by side without
+                generating migration SQL.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section download">
+        <div class="wrap">
+          <img
+            class="download-mark"
+            src="/assets/brand/rowwise-mark.svg"
+            width="56"
+            height="56"
+            alt=""
+          />
+          <h2>Inspect schema drift safely in Rowwise</h2>
+          <p class="section-lede">
+            14-day free trial on macOS, Windows, and Linux. One-time licenses
+            from $49 at launch.
+          </p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-download" />
+              </svg>
+              Download Rowwise
+            </a>
+            <a class="btn" href="/sources/sqlite/">SQLite guide</a>
+          </div>
+          <div class="related-strip" aria-label="Related guides">
+            <span class="related-label">Related guides:</span>
+            <a class="related-pill" href="/guides/ssh-tunnel-postgres/"
+              >PostgreSQL OpenSSH Tunnels</a
+            >
+            <a class="related-pill" href="/sources/postgresql/">PostgreSQL</a>
+            <a class="related-pill" href="/sources/sqlite/">SQLite</a>
+            <a class="related-pill" href="/guides/">All guides</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand" href="/" aria-label="rowwise home"
+            ><img
+              src="/assets/brand/rowwise-mark.svg"
+              alt=""
+              width="32"
+              height="32"
+            />rowwise</a
+          >
+          <div class="footer-links">
+            <a href="/#features">Product</a><a href="/mcp/">MCP</a
+            ><a href="/#sources">Sources</a><a href="/#pricing">Pricing</a
+            ><a href="/guides/">Guides</a><a href="/changelog/">Changelog</a
+            ><a href="mailto:support@rowwise.dev">Support</a
+            ><a
+              href="https://nayma.ai/roadmap"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Roadmap</a
+            ><a
+              href="https://github.com/nayma-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            ><a
+              href="https://x.com/nayma_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >X</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-legal"
+            >A product of <a href="https://nayma.ai/">NAYMA</a> · © 2026 NAYMA ·
+            <a href="https://nayma.ai/privacy">Privacy</a> ·
+            <a href="https://nayma.ai/terms">Terms</a></span
+          ><span
+            >Database and client names and logos belong to their respective
+            owners.</span
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

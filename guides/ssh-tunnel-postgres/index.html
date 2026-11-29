@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connect to PostgreSQL Over OpenSSH Tunnels &amp; Client Certificates — Rowwise</title>
+    <meta
+      name="description"
+      content="Configure PostgreSQL OpenSSH stdio tunnels and PKCS#12 client certificates (mTLS) in Rowwise with strict host-key checking, zero local listening ports, and verified database TLS."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Rowwise" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:url"
+      content="https://rowwise.dev/guides/ssh-tunnel-postgres/"
+    />
+    <meta
+      property="og:title"
+      content="Connect to PostgreSQL Over OpenSSH Tunnels &amp; Client Certificates — Rowwise"
+    />
+    <meta
+      property="og:description"
+      content="Connect to private PostgreSQL clusters via OpenSSH stdio forwarding and PKCS#12 mTLS certificates in Rowwise without opening local listening ports."
+    />
+    <meta
+      property="og:image"
+      content="https://rowwise.dev/assets/brand/rowwise-social-card.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rowwise logo and wordmark" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@nayma_ai" />
+    <meta
+      name="twitter:title"
+      content="Connect to PostgreSQL Over OpenSSH Tunnels &amp; Client Certificates"
+    />
+    <meta
+      name="twitter:description"
+      content="Step-by-step PostgreSQL OpenSSH stdio tunnel and PKCS#12 mTLS guide for Rowwise with fail-closed host keys and verified TLS."
+    />
+    <meta
+      name="twitter:image"
+      content="https://rowwise.dev/assets/brand/rowwise-x-card.png"
+    />
+    <meta name="twitter:image:alt" content="Rowwise app icon" />
+    <meta name="theme-color" content="#09090A" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="NAYMA" />
+    <link
+      rel="canonical"
+      href="https://rowwise.dev/guides/ssh-tunnel-postgres/"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/brand/rowwise-mark.svg"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="/assets/brand/icon-48.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/assets/brand/icon-192.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/brand/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("rowwise-theme");
+        } catch {}
+        document.documentElement.dataset.mode = ["light", "dark"].includes(
+          saved,
+        )
+          ? saved
+          : matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+      })();
+    </script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/geist-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/geist-mono-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles.css?v=7445d18b9b59" />
+    <script src="/subpage.js?v=d6a6d102d0e1" defer></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-XNSVRXYFXT"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-XNSVRXYFXT");
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Rowwise",
+                "item": "https://rowwise.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://rowwise.dev/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "PostgreSQL OpenSSH Tunnels & mTLS",
+                "item": "https://rowwise.dev/guides/ssh-tunnel-postgres/"
+              }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "@id": "https://rowwise.dev/guides/ssh-tunnel-postgres/#article",
+            "headline": "Connect to PostgreSQL Over OpenSSH Tunnels & Client Certificates",
+            "description": "Configure PostgreSQL OpenSSH stdio tunnels and PKCS#12 client certificates (mTLS) in Rowwise with strict host-key checking, zero local listening ports, and verified database TLS.",
+            "datePublished": "2026-11-29",
+            "dateModified": "2026-11-29",
+            "author": {
+              "@type": "Organization",
+              "@id": "https://nayma.ai/#organization",
+              "name": "NAYMA",
+              "url": "https://nayma.ai/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://nayma.ai/#organization",
+              "name": "NAYMA",
+              "url": "https://nayma.ai/"
+            },
+            "mainEntityOfPage": "https://rowwise.dev/guides/ssh-tunnel-postgres/"
+          },
+          {
+            "@type": "HowTo",
+            "name": "Connect Rowwise to a private PostgreSQL database over OpenSSH and mTLS",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "name": "Verify your bastion host key and SSH identity",
+                "text": "Ensure the bastion host fingerprint is provisioned in your known_hosts file and load any encrypted private key into your local SSH agent before connecting."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Open PostgreSQL Advanced transport settings in Rowwise",
+                "text": "Create or edit a PostgreSQL connection, enter your target database host, port, and credentials, and expand the Advanced section for SSH and TLS client-identity options."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Configure OpenSSH stdio forwarding",
+                "text": "Enter the actual SSH bastion host, port, and username, then choose SSH agent or a private key file and an optional custom known_hosts file."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Attach a PKCS#12 client certificate and private CA if required",
+                "text": "Select your .p12 or .pfx identity file with its optional passphrase alongside verified TLS and an optional private CA bundle."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does Rowwise open a local listening TCP port for SSH tunnels?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Rowwise owns an OpenSSH stdio forwarding stream directly to the configured PostgreSQL target without opening a local listening port or spawning a remote shell, and tears down tunnels cleanly on disconnect or app quit."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Rowwise silently trust unknown SSH host keys?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Unknown or changed SSH host keys fail closed. Verify your bastion host fingerprint through a trusted channel and add it to known_hosts before connecting."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do Ask AI, local MCP, and query cancellation work over PostgreSQL SSH tunnels?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. All PostgreSQL workflows—including schema browsing, Query, Ask, local MCP reads, Analyze, Activity diagnostics, editing, and transfers—share the central connection opener, and cancellation opens a separate stream over the same SSH route and TLS identity."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+    </svg>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="rowwise home"
+          ><img
+            src="/assets/brand/rowwise-mark.svg"
+            width="32"
+            height="32"
+            alt=""
+          />rowwise</a
+        >
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/mcp/">MCP</a></li>
+          <li><a href="/#sources">Sources</a></li>
+          <li><a href="/guides/" aria-current="page">Guides</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="icon-button theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light theme"
+          >
+            <svg class="icon sun" aria-hidden="true"><use href="#i-sun" /></svg
+            ><svg class="icon moon" aria-hidden="true">
+              <use href="#i-moon" />
+            </svg></button
+          ><a class="btn btn-primary btn-small" href="/#download">Download</a
+          ><button
+            class="icon-button mobile-toggle"
+            id="mobile-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <section class="subpage-hero" aria-label="Introduction">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Rowwise</a>
+            <span aria-hidden="true">/</span>
+            <a href="/guides/">Guides</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">PostgreSQL OpenSSH Tunnels &amp; mTLS</span>
+          </nav>
+          <span class="eyebrow">Guide · PostgreSQL Security</span>
+          <h1>
+            Connect to PostgreSQL over<br /><span class="accent"
+              >OpenSSH tunnels &amp; mTLS.</span
+            >
+          </h1>
+          <p class="section-lede">
+            Reach private VPC PostgreSQL clusters without keeping manual
+            <code>ssh -L</code> terminal windows open or exposing local
+            listening ports. Rowwise uses OpenSSH stdio forwarding, strict host
+            key verification, and optional PKCS#12 client certificates.
+          </p>
+          <div class="spec-strip">
+            <span>OpenSSH stdio forwarding</span>
+            <span>No local listening port</span>
+            <span>Fail-closed host keys</span>
+            <span>PKCS#12 (.p12 / .pfx) mTLS</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="wrap guide-body">
+          <h2>Configure OpenSSH &amp; client-certificate transport</h2>
+          <ol class="guide-steps">
+            <li>
+              <h3>Prepare your bastion host key &amp; SSH identity</h3>
+              <p>
+                Rowwise uses your system’s installed OpenSSH client and fails
+                closed on unknown or changed host keys—it never silently accepts
+                a bastion fingerprint. Provision your bastion entry in
+                <code>~/.ssh/known_hosts</code> (or a custom known-hosts file)
+                and load any encrypted private key into your SSH agent:
+              </p>
+              <div class="setup-card guide-code-card">
+                <div class="setup-inner">
+                  <div class="setup-title">
+                    <span>Load an encrypted SSH key into your local agent</span>
+                    <button
+                      type="button"
+                      class="copy-button"
+                      data-copy-target="guide-ssh-agent"
+                      data-copy-status="guide-ssh-agent-status"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                  <pre><code id="guide-ssh-agent">ssh-add ~/.ssh/id_ed25519</code></pre>
+                  <p
+                    class="copy-status"
+                    id="guide-ssh-agent-status"
+                    role="status"
+                    aria-live="polite"
+                  ></p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <h3>Expand PostgreSQL’s Advanced section in Rowwise</h3>
+              <p>
+                Create a new PostgreSQL connection (or edit an existing profile)
+                with the actual database hostname, port, database name, and user
+                credentials. Toggle <strong>Read-only mode</strong> if this is a
+                production replica or primary you only want to inspect. Then
+                expand the <strong>Advanced</strong> section.
+              </p>
+            </li>
+            <li>
+              <h3>Enter explicit OpenSSH bastion settings</h3>
+              <p>
+                Provide the actual SSH host, port, and username (Rowwise does
+                not load <code>~/.ssh/config</code> aliases, proxy commands,
+                agent forwarding, or connection-sharing masters). Choose either
+                your <strong>SSH agent</strong> or a specific private key file,
+                plus an optional custom <code>known_hosts</code> path.
+              </p>
+            </li>
+            <li>
+              <h3>Add PKCS#12 client certificates &amp; private CA (optional)</h3>
+              <p>
+                If your PostgreSQL server enforces mutual TLS (mTLS), attach a
+                <code>.p12</code> or <code>.pfx</code> client identity with its
+                optional passphrase alongside your private CA bundle. Verified
+                TLS stays enabled, and PostgreSQL’s actual database hostname
+                remains the TLS verification name even when tunneled through
+                SSH.
+              </p>
+            </li>
+            <li>
+              <h3>Query, diagnose, and share safely over MCP</h3>
+              <ul class="feature-list">
+                <li>
+                  <strong>Direct stdio forwarding:</strong> Each PostgreSQL
+                  driver owns its OpenSSH process—no local TCP port is exposed
+                  and no remote shell is opened.
+                </li>
+                <li>
+                  <strong>Full workflow coverage:</strong> Schema browsing,
+                  Query, Ask AI, local MCP reads, Analyze, Activity diagnostics,
+                  and query cancellation (over a separate stream on the same SSH
+                  route) all work seamlessly.
+                </li>
+                <li>
+                  <strong>Isolated Ask context:</strong> Rowwise binds Ask
+                  conversations to the exact SSH route and client-identity path
+                  so two bastions exposing the same loopback database address
+                  never mix contexts.
+                </li>
+              </ul>
+            </li>
+          </ol>
+
+          <div class="guide-callout">
+            <h3>Current transport scope</h3>
+            <p>
+              OpenSSH stdio tunneling and PKCS#12 client certificates are
+              currently supported on <strong>PostgreSQL</strong> connections.
+              Password-based SSH authentication, interactive SSH prompts,
+              multiple jump hosts, and SSH tunneling for other database drivers
+              are planned for later work.
+            </p>
+            <a class="text-link" href="/sources/postgresql/"
+              >Explore the full PostgreSQL guide
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="faq">
+        <div class="wrap faq-layout">
+          <div>
+            <h2>PostgreSQL SSH &amp; mTLS FAQ</h2>
+            <p class="section-lede">
+              Have a security or transport question?
+              <a class="text-link" href="mailto:support@rowwise.dev"
+                >Talk to us
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg
+              ></a>
+            </p>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>
+                Does Rowwise open a local listening TCP port for SSH tunnels?
+              </summary>
+              <p>
+                No. Rowwise owns an OpenSSH stdio forwarding stream directly to
+                the configured PostgreSQL target without opening a local
+                listening port or spawning a remote shell, and tears down
+                tunnels cleanly on disconnect or app quit.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Does Rowwise silently trust unknown SSH host keys?
+              </summary>
+              <p>
+                No. Unknown or changed SSH host keys fail closed. Verify your
+                bastion host fingerprint through a trusted channel and add it to
+                <code>known_hosts</code> before connecting.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Do Ask AI, local MCP, and query cancellation work over
+                PostgreSQL SSH tunnels?
+              </summary>
+              <p>
+                Yes. All PostgreSQL workflows—including schema browsing, Query,
+                Ask, local MCP reads, Analyze, Activity diagnostics, editing,
+                and transfers—share the central connection opener, and
+                cancellation opens a separate stream over the same SSH route and
+                TLS identity.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section download">
+        <div class="wrap">
+          <img
+            class="download-mark"
+            src="/assets/brand/rowwise-mark.svg"
+            width="56"
+            height="56"
+            alt=""
+          />
+          <h2>Connect safely to private PostgreSQL clusters</h2>
+          <p class="section-lede">
+            14-day free trial on macOS, Windows, and Linux. One-time licenses
+            from $49 at launch.
+          </p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-download" />
+              </svg>
+              Download Rowwise
+            </a>
+            <a class="btn" href="/sources/postgresql/">PostgreSQL guide</a>
+          </div>
+          <div class="related-strip" aria-label="Related guides">
+            <span class="related-label">Related guides:</span>
+            <a class="related-pill" href="/guides/claude-code-postgres-mcp/"
+              >Claude Code + Postgres MCP</a
+            >
+            <a class="related-pill" href="/guides/schema-diff-postgres-sqlite/"
+              >Schema Diff &amp; Migration Drafts</a
+            >
+            <a class="related-pill" href="/vs/pgadmin/">Rowwise vs pgAdmin 4</a>
+            <a class="related-pill" href="/guides/">All guides</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand" href="/" aria-label="rowwise home"
+            ><img
+              src="/assets/brand/rowwise-mark.svg"
+              alt=""
+              width="32"
+              height="32"
+            />rowwise</a
+          >
+          <div class="footer-links">
+            <a href="/#features">Product</a><a href="/mcp/">MCP</a
+            ><a href="/#sources">Sources</a><a href="/#pricing">Pricing</a
+            ><a href="/guides/">Guides</a><a href="/changelog/">Changelog</a
+            ><a href="mailto:support@rowwise.dev">Support</a
+            ><a
+              href="https://nayma.ai/roadmap"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Roadmap</a
+            ><a
+              href="https://github.com/nayma-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            ><a
+              href="https://x.com/nayma_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >X</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-legal"
+            >A product of <a href="https://nayma.ai/">NAYMA</a> · © 2026 NAYMA ·
+            <a href="https://nayma.ai/privacy">Privacy</a> ·
+            <a href="https://nayma.ai/terms">Terms</a></span
+          ><span
+            >Database and client names and logos belong to their respective
+            owners.</span
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
