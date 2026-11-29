@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rowwise MCP Server — Connect AI Coding Tools to Databases</title>
+    <meta
+      name="description"
+      content="Connect Claude Code, Cursor, Codex, OpenCode, and VS Code to 19 database engines and local files through Rowwise’s built-in local HTTP MCP server. Read-only by default."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Rowwise" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://rowwise.dev/mcp/" />
+    <meta
+      property="og:title"
+      content="Rowwise MCP Server — Connect AI Coding Tools to Databases"
+    />
+    <meta
+      property="og:description"
+      content="Give Claude Code, Cursor, Codex, OpenCode, and VS Code read-only access to your connected databases and local files over local HTTP MCP."
+    />
+    <meta
+      property="og:image"
+      content="https://rowwise.dev/assets/brand/rowwise-social-card.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rowwise logo and wordmark" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@nayma_ai" />
+    <meta
+      name="twitter:title"
+      content="Rowwise MCP Server — Local Database Context for AI Assistants"
+    />
+    <meta
+      name="twitter:description"
+      content="Connect Claude Code, Cursor, Codex, OpenCode, and VS Code to 19 database engines through Rowwise’s local HTTP MCP server."
+    />
+    <meta
+      name="twitter:image"
+      content="https://rowwise.dev/assets/brand/rowwise-x-card.png"
+    />
+    <meta name="twitter:image:alt" content="Rowwise app icon" />
+    <meta name="theme-color" content="#09090A" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="NAYMA" />
+    <link rel="canonical" href="https://rowwise.dev/mcp/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/brand/rowwise-mark.svg"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="/assets/brand/icon-48.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/assets/brand/icon-192.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/brand/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("rowwise-theme");
+        } catch {}
+        document.documentElement.dataset.mode = ["light", "dark"].includes(
+          saved,
+        )
+          ? saved
+          : matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+      })();
+    </script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/geist-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/geist-mono-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles.css?v=0c2cca585cc6" />
+    <script src="/subpage.js?v=d6a6d102d0e1" defer></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-XNSVRXYFXT"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-XNSVRXYFXT");
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Rowwise",
+                "item": "https://rowwise.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "MCP Server",
+                "item": "https://rowwise.dev/mcp/"
+              }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "@id": "https://rowwise.dev/mcp/#article",
+            "headline": "Rowwise Built-in Local MCP Server for Database Access",
+            "description": "Connect Claude Code, Cursor, Codex, OpenCode, and VS Code to 19 database engines and local files over local HTTP MCP with read-only defaults and explicit write opt-in.",
+            "url": "https://rowwise.dev/mcp/",
+            "image": "https://rowwise.dev/assets/brand/rowwise-social-card.png",
+            "dateModified": "2026-11-29",
+            "author": {
+              "@type": "Organization",
+              "@id": "https://nayma.ai/#organization",
+              "name": "NAYMA",
+              "url": "https://nayma.ai/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://nayma.ai/#organization",
+              "name": "NAYMA",
+              "url": "https://nayma.ai/"
+            },
+            "about": {
+              "@type": "SoftwareApplication",
+              "@id": "https://rowwise.dev/#software",
+              "name": "Rowwise"
+            }
+          },
+          {
+            "@type": "HowTo",
+            "name": "Connect your AI coding assistant to Rowwise over local MCP",
+            "description": "Expose your open Rowwise database connections to Claude Code, Codex, Cursor, OpenCode, or VS Code via localhost HTTP MCP.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Connect a database or local file in Rowwise",
+                "text": "Open Rowwise and connect to any supported database engine or local file. MCP automatically discovers open sessions and never reconnects offline sources silently."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Enable the local MCP server",
+                "text": "Open Settings → MCP in Rowwise and turn on the local server. By default it listens only on http://127.0.0.1:4320/mcp in read-only mode."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Register the endpoint in your coding client",
+                "text": "Add http://127.0.0.1:4320/mcp to Claude Code, Codex, Cursor, OpenCode, or VS Code using your client's HTTP MCP command or JSON configuration."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does the Rowwise MCP server stay enabled across restarts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The local MCP server starts off each time Rowwise launches and stops when you quit Rowwise."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can an MCP client modify or delete database rows?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not by default. MCP exposes only read-only discovery and query tools until you explicitly enable Allow write/delete operations in Settings → MCP. Even then, connections saved in Read-only mode stay protected."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my database credentials exposed to Claude Code or Cursor?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Database credentials remain managed locally inside Rowwise. Connected MCP clients receive only schema metadata and bounded query results from the tools they invoke."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
+      </symbol>
+      <symbol id="i-database" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0" />
+      </symbol>
+      <symbol id="i-ask" viewBox="0 0 24 24">
+        <path
+          d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"
+        />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4" y="10" width="16" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+    </svg>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="rowwise home"
+          ><img
+            src="/assets/brand/rowwise-mark.svg"
+            width="32"
+            height="32"
+            alt=""
+          />rowwise</a
+        >
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/mcp/" aria-current="page">MCP</a></li>
+          <li><a href="/#sources">Sources</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="icon-button theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light theme"
+          >
+            <svg class="icon sun" aria-hidden="true"><use href="#i-sun" /></svg
+            ><svg class="icon moon" aria-hidden="true">
+              <use href="#i-moon" />
+            </svg></button
+          ><a class="btn btn-primary btn-small" href="/#download">Download</a
+          ><button
+            class="icon-button mobile-toggle"
+            id="mobile-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <section class="subpage-hero" aria-label="Introduction">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Rowwise</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">MCP Server</span>
+          </nav>
+          <span class="eyebrow">Built-in Local MCP · Streamable HTTP</span>
+          <h1>
+            Give your coding assistant<br /><span class="accent"
+              >live database context.</span
+            >
+          </h1>
+          <p class="section-lede">
+            Configure your connections once in Rowwise. Enable the local HTTP
+            MCP server to let Claude Code, Cursor, Codex, OpenCode, and VS Code
+            inspect schemas, sample rows, and run bounded queries across 19
+            database engines and local files—without sharing database
+            credentials.
+          </p>
+          <div class="ctas subpage-ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-download" />
+              </svg>
+              Download Rowwise
+            </a>
+            <a class="btn" href="#setup">Jump to client setup</a>
+          </div>
+          <div class="spec-strip">
+            <span><code>http://127.0.0.1:4320/mcp</code></span>
+            <span>Localhost only</span>
+            <span>Off on every launch</span>
+            <span>Read-only by default</span>
+            <span>17 MCP tools</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="setup">
+        <div class="wrap">
+          <div class="section-heading">
+            <span class="eyebrow">01 / Setup</span>
+            <h2>Connect in three steps</h2>
+            <p class="section-lede">
+              1) Open a connection in Rowwise. 2) Enable the server in
+              <strong>Settings → MCP</strong> (editable port while stopped;
+              defaults to <code>4320</code>). 3) Register the local HTTP
+              endpoint in your client below.
+            </p>
+          </div>
+
+          <div class="subpage-tabs-wrap">
+            <div
+              class="subpage-tabs"
+              role="tablist"
+              aria-label="MCP client setup guides"
+            >
+              <button
+                type="button"
+                role="tab"
+                id="tab-claude"
+                aria-controls="panel-claude"
+                aria-selected="true"
+                tabindex="0"
+              >
+                Claude Code
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-codex"
+                aria-controls="panel-codex"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Codex
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-cursor"
+                aria-controls="panel-cursor"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Cursor
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-opencode"
+                aria-controls="panel-opencode"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                OpenCode
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-vscode"
+                aria-controls="panel-vscode"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                VS Code / HTTP
+              </button>
+            </div>
+
+            <div class="setup-card">
+              <div class="connection-flow">
+                <span class="flow-node"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#i-ask" /></svg
+                  >Your client</span
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg
+                ><span class="flow-node"
+                  ><img
+                    src="/assets/brand/rowwise-mark.svg"
+                    alt=""
+                    width="23"
+                    height="23"
+                  />rowwise</span
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg
+                ><span class="flow-node"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#i-database" /></svg
+                  >Your sources</span
+                >
+              </div>
+
+              <section
+                class="setup-inner"
+                role="tabpanel"
+                id="panel-claude"
+                aria-labelledby="tab-claude"
+              >
+                <div class="setup-title">
+                  <span>Claude Code CLI</span>
+                  <button
+                    type="button"
+                    class="copy-button"
+                    data-copy-target="code-claude"
+                    data-copy-status="status-claude"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <pre><span class="code-comment"># Add Rowwise as a local HTTP MCP server</span>
+<code id="code-claude">claude mcp add --transport http rowwise http://127.0.0.1:4320/mcp</code></pre>
+                <p class="privacy-note">
+                  Verify connection with <code>claude mcp list</code> while
+                  Rowwise is open and MCP is enabled.
+                  <a
+                    class="text-link"
+                    href="https://code.claude.com/docs/en/mcp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Claude Code MCP docs</a
+                  >
+                </p>
+                <p
+                  class="copy-status"
+                  id="status-claude"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </section>
+
+              <section
+                class="setup-inner"
+                role="tabpanel"
+                id="panel-codex"
+                aria-labelledby="tab-codex"
+                hidden
+              >
+                <div class="setup-title">
+                  <span>OpenAI Codex CLI</span>
+                  <button
+                    type="button"
+                    class="copy-button"
+                    data-copy-target="code-codex"
+                    data-copy-status="status-codex"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <pre><span class="code-comment"># Register Rowwise’s local Streamable HTTP endpoint</span>
+<code id="code-codex">codex mcp add rowwise --url http://127.0.0.1:4320/mcp</code></pre>
+                <p class="privacy-note">
+                  Works immediately once Rowwise’s local server is listening.
+                  <a
+                    class="text-link"
+                    href="https://developers.openai.com/codex/mcp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Codex MCP docs</a
+                  >
+                </p>
+                <p
+                  class="copy-status"
+                  id="status-codex"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </section>
+
+              <section
+                class="setup-inner"
+                role="tabpanel"
+                id="panel-cursor"
+                aria-labelledby="tab-cursor"
+                hidden
+              >
+                <div class="setup-title">
+                  <span>Cursor (<code>.cursor/mcp.json</code>)</span>
+                  <button
+                    type="button"
+                    class="copy-button"
+                    data-copy-target="code-cursor"
+                    data-copy-status="status-cursor"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <pre><code id="code-cursor">{
+  "mcpServers": {
+    "rowwise": {
+      "url": "http://127.0.0.1:4320/mcp"
+    }
+  }
+}</code></pre>
+                <p class="privacy-note">
+                  Merge the <code>rowwise</code> entry into your existing
+                  <code>mcpServers</code> object.
+                  <a
+                    class="text-link"
+                    href="https://cursor.com/docs/context/mcp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Cursor MCP docs</a
+                  >
+                </p>
+                <p
+                  class="copy-status"
+                  id="status-cursor"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </section>
+
+              <section
+                class="setup-inner"
+                role="tabpanel"
+                id="panel-opencode"
+                aria-labelledby="tab-opencode"
+                hidden
+              >
+                <div class="setup-title">
+                  <span>OpenCode (<code>opencode.json</code>)</span>
+                  <button
+                    type="button"
+                    class="copy-button"
+                    data-copy-target="code-opencode"
+                    data-copy-status="status-opencode"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <pre><code id="code-opencode">{
+  "mcp": {
+    "rowwise": {
+      "type": "remote",
+      "url": "http://127.0.0.1:4320/mcp",
+      "enabled": true
+    }
+  }
+}</code></pre>
+                <p class="privacy-note">
+                  OpenCode connects to Rowwise’s local Streamable HTTP endpoint
+                  while Rowwise is running.
+                  <a
+                    class="text-link"
+                    href="https://opencode.ai/docs/mcp-servers/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >OpenCode MCP docs</a
+                  >
+                </p>
+                <p
+                  class="copy-status"
+                  id="status-opencode"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </section>
+
+              <section
+                class="setup-inner"
+                role="tabpanel"
+                id="panel-vscode"
+                aria-labelledby="tab-vscode"
+                hidden
+              >
+                <div class="setup-title">
+                  <span>VS Code (<code>.vscode/mcp.json</code>) &amp; generic HTTP</span>
+                  <button
+                    type="button"
+                    class="copy-button"
+                    data-copy-target="code-vscode"
+                    data-copy-status="status-vscode"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <pre><code id="code-vscode">{
+  "servers": {
+    "rowwise": {
+      "type": "http",
+      "url": "http://127.0.0.1:4320/mcp"
+    }
+  }
+}</code></pre>
+                <p class="privacy-note">
+                  Rowwise supports modern stateless Streamable HTTP MCP as well
+                  as <code>2025-11-25</code>, <code>2025-06-18</code>, and
+                  <code>2025-03-26</code> compatibility negotiation.
+                </p>
+                <p
+                  class="copy-status"
+                  id="status-vscode"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="tools">
+        <div class="wrap">
+          <div class="section-heading">
+            <span class="eyebrow">02 / Tool catalogue</span>
+            <h2>17 built-in MCP tools</h2>
+            <p class="section-lede">
+              Assistants see currently open Rowwise sessions—including
+              PostgreSQL, MySQL, ClickHouse, DuckDB, Snowflake, BigQuery,
+              MongoDB, Redis, SQLite, and imported files. Unsupported operations
+              return explicit capability errors rather than empty results.
+            </p>
+          </div>
+
+          <div class="tool-groups">
+            <article class="tool-group">
+              <h3>Discovery &amp; schema</h3>
+              <dl class="tool-list">
+                <div>
+                  <dt><code>list_connections</code></dt>
+                  <dd>
+                    List open Rowwise sessions with bounded live health checks
+                    and engine capabilities.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>list_databases</code></dt>
+                  <dd>
+                    Return the configured database binding without switching
+                    databases.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>list_schemas</code></dt>
+                  <dd>List namespaces from the last discovered schema.</dd>
+                </div>
+                <div>
+                  <dt><code>list_tables</code></dt>
+                  <dd>List discovered tables and views in a connection.</dd>
+                </div>
+                <div>
+                  <dt><code>get_table_schema</code></dt>
+                  <dd>Inspect column names and data types for a table.</dd>
+                </div>
+                <div>
+                  <dt><code>search_schema</code></dt>
+                  <dd>
+                    Case-insensitive search across discovered table and column
+                    names.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>foreign_keys</code></dt>
+                  <dd>
+                    Bounded foreign-key relationships on supported engines
+                    (PostgreSQL and SQLite).
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>server_info</code></dt>
+                  <dd>
+                    Source identity and supported capabilities without inferring
+                    unknown details.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="tool-group">
+              <h3>Querying, sampling &amp; workspace</h3>
+              <dl class="tool-list">
+                <div>
+                  <dt><code>run_query</code></dt>
+                  <dd>
+                    Execute one bounded read statement in the connection’s
+                    native query language. Returns named JSON row objects.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>sample_rows</code></dt>
+                  <dd>
+                    Read a bounded table sample using adapter-specific
+                    identifier quoting.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>get_result</code></dt>
+                  <dd>
+                    Paginate retained result snapshots without rerunning SQL.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>count_rows</code></dt>
+                  <dd>
+                    Cancellable, time-limited row count on discovered relational
+                    tables.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>distinct_values</code></dt>
+                  <dd>
+                    Read bounded distinct values of a discovered column,
+                    preserving text and NULLs.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>list_saved_queries</code></dt>
+                  <dd>
+                    Search saved queries recorded in your local Rowwise
+                    workspace.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>list_recent_queries</code></dt>
+                  <dd>
+                    Discover recent SQL from local history without executing
+                    queries.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>export_results</code></dt>
+                  <dd>
+                    Export a retained result snapshot as CSV or JSON without
+                    rerunning SQL.
+                  </dd>
+                </div>
+                <div class="tool-optin">
+                  <dt>
+                    <code>execute_write</code>
+                    <span class="source-badge">Opt-in</span>
+                  </dt>
+                  <dd>
+                    Explicit <code>commit</code> or <code>rollback</code>
+                    (preview) write statement. Exposed only when
+                    <strong>Allow write/delete operations</strong> is enabled in
+                    Settings → MCP.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="security">
+        <div class="wrap">
+          <div class="section-heading">
+            <span class="eyebrow">03 / Safety &amp; boundaries</span>
+            <h2>Built for local control</h2>
+            <p class="section-lede">
+              Rowwise runs the MCP server inside the desktop app with strict
+              network, permission, and resource bounds.
+            </p>
+          </div>
+          <div class="workflow-grid">
+            <article class="workflow-card">
+              <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
+              <h3>Loopback &amp; credential isolation</h3>
+              <p>
+                Binds strictly to <code>127.0.0.1</code>, validates the loopback
+                <code>Host</code> header, and rejects browser
+                <code>Origin</code> headers. Database credentials stay inside
+                Rowwise and are never returned to MCP clients.
+              </p>
+            </article>
+            <article class="workflow-card">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-database" />
+              </svg>
+              <h3>Read-only by default</h3>
+              <p>
+                Starts off every time Rowwise opens and stops when you quit.
+                Only read tools are exposed by default; connections saved in
+                Read-only mode remain protected even if write tools are turned
+                on.
+              </p>
+            </article>
+            <article class="workflow-card">
+              <svg class="icon" aria-hidden="true"><use href="#i-ask" /></svg>
+              <h3>Bounded execution &amp; cancellation</h3>
+              <p>
+                Caps concurrency, enforces a 10-second request deadline, limits
+                retained snapshots (up to 1,000 rows, 10-minute expiry), and
+                cancels in-flight work on client disconnect or server stop.
+              </p>
+            </article>
+          </div>
+          <p class="privacy-note">
+            <strong>Data boundary note:</strong> MCP tools return schema
+            metadata and query result rows to your connected local client, which
+            may send them to its configured AI model provider. Review your
+            client’s provider settings before connecting sensitive databases.
+          </p>
+        </div>
+      </section>
+
+      <section class="page-section download">
+        <div class="wrap">
+          <img
+            class="download-mark"
+            src="/assets/brand/rowwise-mark.svg"
+            width="56"
+            height="56"
+            alt=""
+          />
+          <h2>Try Rowwise with your coding assistant</h2>
+          <p class="section-lede">
+            14-day free trial on macOS, Windows, and Linux. No card required.
+          </p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-download" />
+              </svg>
+              Download Rowwise
+            </a>
+            <a class="btn" href="/#sources">See all 19 connectors + files</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand" href="/" aria-label="rowwise home"
+            ><img
+              src="/assets/brand/rowwise-mark.svg"
+              alt=""
+              width="32"
+              height="32"
+            />rowwise</a
+          >
+          <div class="footer-links">
+            <a href="/#features">Product</a><a href="/mcp/">MCP</a
+            ><a href="/#sources">Sources</a><a href="/#pricing">Pricing</a
+            ><a href="/changelog/">Changelog</a
+            ><a href="mailto:support@rowwise.dev">Support</a
+            ><a
+              href="https://nayma.ai/roadmap"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Roadmap</a
+            ><a
+              href="https://github.com/nayma-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            ><a
+              href="https://x.com/nayma_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >X</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-legal"
+            >A product of <a href="https://nayma.ai/">NAYMA</a> · © 2026 NAYMA ·
+            <a href="https://nayma.ai/privacy">Privacy</a> ·
+            <a href="https://nayma.ai/terms">Terms</a></span
+          ><span
+            >Database and client names and logos belong to their respective
+            owners.</span
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

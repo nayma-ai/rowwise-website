@@ -60,6 +60,8 @@
 ## Links
 
 - [Rowwise Homepage](https://rowwise.dev/): Product overview, Ask demo video, MCP setup, 19 connectors + files, pricing, FAQ, and desktop downloads
+- [Rowwise MCP Server Guide](https://rowwise.dev/mcp/): Client setup commands for Claude Code, Codex, Cursor, OpenCode, and VS Code, plus all 17 built-in MCP tools and local security guardrails
+- [Rowwise Changelog](https://rowwise.dev/changelog/): Desktop release notes for 1.0.6 and earlier versions
 - [NAYMA](https://nayma.ai/): Parent company behind Rowwise
 - [NAYMA Product Roadmap](https://nayma.ai/roadmap): Ecosystem product direction
 - [NAYMA Privacy Policy](https://nayma.ai/privacy): Privacy policy
