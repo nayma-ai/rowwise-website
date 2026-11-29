@@ -1,0 +1,68 @@
+# Rowwise
+
+> Rowwise is a local-first desktop database client and AI data workspace built by NAYMA for macOS, Windows, and Linux. It connects to 19 database engines and local files (CSV, Parquet, JSON/JSONL, Excel), lets users browse tables and draft SQL with AI, inspect supporting rows and SQL behind Ask answers, and connect AI coding assistants (Claude Code, Cursor, OpenCode, Codex, VS Code) through a built-in local HTTP MCP server.
+
+## Overview
+
+- Website: https://rowwise.dev/
+- Publisher: NAYMA (https://nayma.ai/)
+- Current Version: 1.0.6
+- Platforms:
+  - macOS: Universal `.dmg` (Apple silicon & Intel, signed and Apple notarized)
+  - Linux: x86-64 `.AppImage` (tested on Ubuntu 24.04)
+  - Windows: x64 `.exe` installer (unsigned)
+- Trial: 14-day free trial, no credit card required
+- Support: mailto:support@rowwise.dev
+
+## Core Capabilities
+
+- **Explore tables:** Browse tables, views, and columns; filter from any cell; inspect row details in the side panel; stage and review edits on supported sources.
+- **Ask AI with evidence:** Ask plain-language questions and receive answers with charts, supporting rows, and inspectable SQL grounded in connected schemas and saved Knowledge definitions.
+- **AI-assisted SQL:** Write SQL with autocomplete and formatting, or ask AI to draft, explain, or fix queries, and inspect execution plans on supported engines.
+- **Scripts and transactions:** Run multi-statement SQL scripts with per-statement results, named parameters, and persistent sessions with commit/rollback controls on supported engines.
+- **Built-in local MCP server:** Exposes currently connected sources, discovered schemas, bounded reads, saved queries, and recent SQL over local HTTP (`http://127.0.0.1:4320/mcp`). Off on each launch and read-only by default; write/delete tools require explicit opt-in, and saved read-only connections stay protected.
+
+## Supported Data Sources
+
+### 19 Database Connectors
+- **SQL:** PostgreSQL (also supports Neon, Supabase, RDS/Aurora, Cloud SQL), MySQL, MariaDB, SQL Server, Oracle (requires Instant Client), SQLite
+- **Analytics & Cloud Warehouses:** ClickHouse, DuckDB, Snowflake, BigQuery, Amazon Redshift (read-only Preview), Databricks (read-only Preview), Trino (read-only Preview)
+- **NoSQL & Search:** MongoDB, Redis, Amazon DynamoDB (read-only; qualified on macOS), Elasticsearch (read-only Preview), OpenSearch (read-only Preview)
+- **Remote SQLite:** libSQL / Turso (read-only Preview)
+
+### Local Files
+- CSV (`.csv`), Parquet (`.parquet`), JSON / JSONL (`.json`, `.jsonl`), Excel (`.xlsx`)
+
+## Built-in MCP Integration
+
+- Endpoint: `http://127.0.0.1:4320/mcp` (localhost only; enabled in Settings → MCP)
+- Claude Code quick command: `claude mcp add --transport http rowwise http://127.0.0.1:4320/mcp`
+- Compatible clients: Claude Code, Cursor, OpenCode, Codex, VS Code, and any client supporting MCP over HTTP
+
+## AI Providers & Privacy Model
+
+- Bring your own API key: OpenAI, Anthropic, Google Gemini, OpenAI-compatible APIs, or local models through Ollama (no Rowwise AI markup; non-AI database workflows work without an AI key).
+- Built-in AI sends prompts, relevant schema metadata, and applicable saved business definitions to the user's configured provider without query result rows.
+- MCP tools return schema and query results directly to the connected local client (which may send them to its configured AI provider). Database credentials remain managed locally by Rowwise.
+
+## Pricing
+
+- One-time licenses for one person; all features, Ask, AI-assisted SQL, built-in MCP, and all source connectors are included in both plans.
+- **Launch pricing (through 31 December 2026 — includes lifetime updates):**
+  - Personal: $49 USD one-time (2 devices)
+  - Pro: $69 USD one-time (5 devices)
+- **Regular pricing (from 1 January 2027 — includes 12 months of updates, perpetual use of eligible version):**
+  - Personal: $79 USD one-time (2 devices)
+  - Pro: $99 USD one-time (5 devices)
+- Offline use: Signed licenses verify locally after initial online activation.
+- Team licensing: mailto:support@rowwise.dev?subject=Rowwise%20team%20licensing
+
+## Links
+
+- [Rowwise Homepage](https://rowwise.dev/): Product overview, Ask demo video, MCP setup, 19 connectors + files, pricing, FAQ, and desktop downloads
+- [NAYMA](https://nayma.ai/): Parent company behind Rowwise
+- [NAYMA Product Roadmap](https://nayma.ai/roadmap): Ecosystem product direction
+- [NAYMA Privacy Policy](https://nayma.ai/privacy): Privacy policy
+- [NAYMA Terms of Service](https://nayma.ai/terms): Terms of service
+- [NAYMA GitHub](https://github.com/nayma-ai): Engineering work and repositories
+- [NAYMA on X](https://x.com/nayma_ai): Official updates (@nayma_ai)
