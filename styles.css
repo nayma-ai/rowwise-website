@@ -941,11 +941,11 @@ h2 {
 }
 .faq summary {
   list-style: none;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 20px;
+  display: block;
+  position: relative;
+  padding-right: 28px;
   font-size: 14px;
+  line-height: 1.5;
   cursor: pointer;
 }
 .faq summary::-webkit-details-marker {
@@ -953,8 +953,12 @@ h2 {
 }
 .faq summary::after {
   content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
   color: var(--muted);
-  font: 18px var(--mono);
+  font: 18px/1 var(--mono);
 }
 .faq details[open] summary::after {
   content: "−";

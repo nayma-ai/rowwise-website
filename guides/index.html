@@ -18,7 +18,7 @@
     />
     <meta
       property="og:description"
-      content="Step-by-step guides for Claude Code MCP, Cursor MCP, offline Ollama AI SQL, local Parquet/CSV querying, and 13 database connector deep dives."
+      content="Step-by-step guides for Claude Code, Cursor, Codex, OpenCode &amp; VS Code MCP, offline Ollama AI SQL, local Parquet/CSV querying, and all 19 database engines."
     />
     <meta
       property="og:image"
@@ -100,7 +100,7 @@
       href="/assets/fonts/geist-mono-latin-wght-normal.woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="/styles.css?v=5a2de56139c5" />
+    <link rel="stylesheet" href="/styles.css?v=7445d18b9b59" />
     <script src="/subpage.js?v=d6a6d102d0e1" defer></script>
     <script
       async
@@ -272,6 +272,15 @@
                 any open database or file connection across 19 engines.
               </p>
             </a>
+            <a class="guide-hub-card" href="/guides/codex-opencode-mcp/">
+              <span class="eyebrow">Tutorial · Codex · OpenCode · VS Code</span>
+              <h3>Connect Codex, OpenCode &amp; VS Code via MCP</h3>
+              <p>
+                Point Codex CLI, <code>opencode.json</code>, or
+                <code>.vscode/mcp.json</code> at Rowwise’s stateless Streamable
+                HTTP endpoint with zero passwords in config files.
+              </p>
+            </a>
             <a class="guide-hub-card" href="/guides/local-ai-sql-ollama/">
               <span class="eyebrow">Tutorial · Privacy</span>
               <h3>Private AI SQL Offline with Ollama</h3>
@@ -287,14 +296,6 @@
                 Inspect <code>.parquet</code>, <code>.csv</code>,
                 <code>.json</code>, <code>.jsonl</code>, and <code>.xlsx</code>
                 files with SQL and Ask charts without Python boilerplate.
-              </p>
-            </a>
-            <a class="guide-hub-card" href="/changelog/">
-              <span class="eyebrow">Updates · v1.0.6</span>
-              <h3>Rowwise Changelog</h3>
-              <p>
-                Track desktop releases and improvements across macOS, Windows,
-                and Linux.
               </p>
             </a>
           </div>
@@ -316,10 +317,23 @@
             <a class="related-pill" href="/sources/duckdb/">DuckDB</a>
             <a class="related-pill" href="/sources/snowflake/">Snowflake</a>
             <a class="related-pill" href="/sources/bigquery/">BigQuery</a>
+            <a class="related-pill" href="/sources/redshift/"
+              >Amazon Redshift (Preview)</a
+            >
+            <a class="related-pill" href="/sources/databricks/"
+              >Databricks (Preview)</a
+            >
+            <a class="related-pill" href="/sources/trino/">Trino (Preview)</a>
             <a class="related-pill" href="/sources/mongodb/">MongoDB</a>
             <a class="related-pill" href="/sources/redis/">Redis</a>
             <a class="related-pill" href="/sources/dynamodb/"
               >Amazon DynamoDB</a
+            >
+            <a class="related-pill" href="/sources/elasticsearch-opensearch/"
+              >Elasticsearch &amp; OpenSearch (Preview)</a
+            >
+            <a class="related-pill" href="/sources/libsql-turso/"
+              >libSQL / Turso (Preview)</a
             >
             <a class="related-pill" href="/sources/parquet-csv/"
               >Parquet, CSV &amp; Excel</a
@@ -330,13 +344,14 @@
 
       <section class="page-section">
         <div class="wrap">
-          <h2>Desktop client comparisons</h2>
+          <h2>Desktop client comparisons &amp; releases</h2>
           <div class="related-strip" style="justify-content: flex-start">
             <a class="related-pill" href="/vs/tableplus/"
               >Rowwise vs TablePlus</a
             >
             <a class="related-pill" href="/vs/dbeaver/">Rowwise vs DBeaver</a>
             <a class="related-pill" href="/vs/datagrip/">Rowwise vs DataGrip</a>
+            <a class="related-pill" href="/changelog/">Changelog (v1.0.6)</a>
           </div>
         </div>
       </section>
