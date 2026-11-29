@@ -1768,7 +1768,48 @@ h2 {
 .guide-callout .text-link {
   margin-top: 8px;
 }
+.guide-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+.guide-hub-card {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  background: var(--subtle);
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.guide-hub-card:hover {
+  border-color: var(--line-strong);
+  background: var(--raised);
+}
+.guide-hub-card h3 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  margin: 10px 0 8px;
+  color: var(--text);
+}
+.guide-hub-card p {
+  font-size: 13px;
+  color: var(--body);
+  line-height: 1.7;
+}
+.guide-hub-card code {
+  font-size: 0.92em;
+  color: var(--text);
+}
 @media (max-width: 760px) {
+  .guide-hub-grid {
+    grid-template-columns: 1fr;
+  }
+  .guide-hub-card {
+    padding: 20px;
+  }
   .team-note .text-link {
     display: inline;
   }

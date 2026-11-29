@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connect Cursor to Databases with Local MCP — Rowwise</title>
+    <meta
+      name="description"
+      content="Connect Cursor to PostgreSQL, MySQL, ClickHouse, Snowflake, BigQuery, SQLite, or local files through Rowwise’s built-in localhost HTTP MCP server. Read-only by default."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Rowwise" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:url"
+      content="https://rowwise.dev/guides/cursor-mcp-database/"
+    />
+    <meta
+      property="og:title"
+      content="Connect Cursor to Databases with Local MCP — Rowwise"
+    />
+    <meta
+      property="og:description"
+      content="Add Rowwise’s local HTTP MCP endpoint to .cursor/mcp.json to give Cursor read-only schema discovery and bounded queries across 19 database engines."
+    />
+    <meta
+      property="og:image"
+      content="https://rowwise.dev/assets/brand/rowwise-social-card.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rowwise logo and wordmark" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@nayma_ai" />
+    <meta
+      name="twitter:title"
+      content="Connect Cursor to Your Databases via Local MCP"
+    />
+    <meta
+      name="twitter:description"
+      content="Configure .cursor/mcp.json with Rowwise’s local HTTP MCP server for read-only access across 19 database engines."
+    />
+    <meta
+      name="twitter:image"
+      content="https://rowwise.dev/assets/brand/rowwise-x-card.png"
+    />
+    <meta name="twitter:image:alt" content="Rowwise app icon" />
+    <meta name="theme-color" content="#09090A" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="NAYMA" />
+    <link
+      rel="canonical"
+      href="https://rowwise.dev/guides/cursor-mcp-database/"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/brand/rowwise-mark.svg"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="/assets/brand/icon-48.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/assets/brand/icon-192.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/brand/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("rowwise-theme");
+        } catch {}
+        document.documentElement.dataset.mode = ["light", "dark"].includes(
+          saved,
+        )
+          ? saved
+          : matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+      })();
+    </script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/geist-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/geist-mono-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles.css?v=5a2de56139c5" />
+    <script src="/subpage.js?v=d6a6d102d0e1" defer></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-XNSVRXYFXT"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-XNSVRXYFXT");
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Rowwise",
+                "item": "https://rowwise.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://rowwise.dev/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Cursor MCP Database Guide",
+                "item": "https://rowwise.dev/guides/cursor-mcp-database/"
+              }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "headline": "Connect Cursor to PostgreSQL, MySQL & Snowflake with Local MCP",
+            "description": "Add Rowwise’s localhost HTTP MCP server to .cursor/mcp.json to give Cursor safe, read-only database schema and query context without sharing credentials.",
+            "url": "https://rowwise.dev/guides/cursor-mcp-database/",
+            "image": "https://rowwise.dev/assets/brand/rowwise-social-card.png",
+            "datePublished": "2026-11-29",
+            "dateModified": "2026-11-29",
+            "author": {
+              "@type": "Organization",
+              "@id": "https://nayma.ai/#organization",
+              "name": "NAYMA",
+              "url": "https://nayma.ai/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://nayma.ai/#organization",
+              "name": "NAYMA",
+              "url": "https://nayma.ai/"
+            }
+          },
+          {
+            "@type": "HowTo",
+            "name": "Connect Cursor to databases via Rowwise local MCP",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Connect your database in Rowwise",
+                "text": "Open Rowwise and connect to PostgreSQL, MySQL, Snowflake, BigQuery, ClickHouse, DuckDB, SQLite, or local files. Enable saved Read-only mode for staging or production."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Enable Settings → MCP in Rowwise",
+                "text": "Turn on the local MCP server in Settings → MCP so Rowwise listens on http://127.0.0.1:4320/mcp."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Add rowwise to .cursor/mcp.json",
+                "text": "Merge the rowwise entry pointing to http://127.0.0.1:4320/mcp into your Cursor mcpServers configuration."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "Use live database tools in Cursor Agent",
+                "text": "Ask Cursor to inspect schemas, sample rows, verify foreign keys, or test read-only queries against your open Rowwise sessions."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do I need a separate MCP server for PostgreSQL, MySQL, and Snowflake in Cursor?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Register Rowwise once in .cursor/mcp.json and Cursor automatically sees whichever database or local file connections are currently open in Rowwise across all 19 engines."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Cursor stay connected if I close Rowwise?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Closing Rowwise stops the local MCP server immediately, and MCP starts off each time Rowwise launches."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+    </svg>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="rowwise home"
+          ><img
+            src="/assets/brand/rowwise-mark.svg"
+            width="32"
+            height="32"
+            alt=""
+          />rowwise</a
+        >
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/mcp/">MCP</a></li>
+          <li><a href="/#sources">Sources</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="icon-button theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light theme"
+          >
+            <svg class="icon sun" aria-hidden="true"><use href="#i-sun" /></svg
+            ><svg class="icon moon" aria-hidden="true">
+              <use href="#i-moon" />
+            </svg></button
+          ><a class="btn btn-primary btn-small" href="/#download">Download</a
+          ><button
+            class="icon-button mobile-toggle"
+            id="mobile-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <section class="subpage-hero" aria-label="Introduction">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Rowwise</a>
+            <span aria-hidden="true">/</span>
+            <a href="/guides/">Guides</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Cursor MCP Database Setup</span>
+          </nav>
+          <span class="eyebrow">Guide · Cursor + Built-in MCP</span>
+          <h1>
+            Connect Cursor to your databases<br /><span class="accent"
+              >with one local MCP config.</span
+            >
+          </h1>
+          <p class="section-lede">
+            Stop maintaining separate stdio MCP servers and hardcoded connection
+            strings for every database engine. Register Rowwise once in
+            <code>.cursor/mcp.json</code> and let Cursor inspect whichever
+            databases or local files you currently have open.
+          </p>
+          <div class="spec-strip">
+            <span>One config for 19 engines + files</span>
+            <span>Read-only by default</span>
+            <span>No passwords in mcp.json</span>
+            <span>Localhost HTTP (127.0.0.1:4320)</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="wrap guide-body">
+          <h2>Setup in Cursor</h2>
+          <ol class="guide-steps">
+            <li>
+              <h3>Open your database connection in Rowwise</h3>
+              <p>
+                Connect to PostgreSQL, MySQL, SQL Server, Snowflake, BigQuery,
+                ClickHouse, DuckDB, SQLite, MongoDB, Redis, or a local
+                Parquet/CSV file inside Rowwise. Enable saved
+                <strong>Read-only mode</strong> on production connections.
+              </p>
+            </li>
+            <li>
+              <h3>Enable Settings → MCP in Rowwise</h3>
+              <p>
+                Open <strong>Settings → MCP</strong> and start the local server
+                on <code>http://127.0.0.1:4320/mcp</code>. Only open Rowwise
+                sessions appear to Cursor; disconnected connections disappear
+                automatically.
+              </p>
+            </li>
+            <li>
+              <h3>Merge Rowwise into <code>.cursor/mcp.json</code></h3>
+              <p>
+                Add the <code>rowwise</code> entry into your global or project
+                Cursor MCP config:
+              </p>
+              <div class="setup-card guide-code-card">
+                <div class="setup-inner">
+                  <div class="setup-title">
+                    <span><code>.cursor/mcp.json</code></span>
+                    <button
+                      type="button"
+                      class="copy-button"
+                      data-copy-target="guide-cursor-json"
+                      data-copy-status="guide-cursor-status"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                  <pre><code id="guide-cursor-json">{
+  "mcpServers": {
+    "rowwise": {
+      "url": "http://127.0.0.1:4320/mcp"
+    }
+  }
+}</code></pre>
+                  <p
+                    class="copy-status"
+                    id="guide-cursor-status"
+                    role="status"
+                    aria-live="polite"
+                  ></p>
+                </div>
+              </div>
+              <p>
+                Check Cursor’s MCP settings panel—you should see Rowwise’s 16
+                read-only tools appear immediately while Rowwise is listening.
+              </p>
+            </li>
+            <li>
+              <h3>Ask Cursor with verified schema &amp; data</h3>
+              <ul class="feature-list">
+                <li>
+                  “Inspect the <code>orders</code> and <code>line_items</code>
+                  columns in Rowwise and update our Prisma/Drizzle schema to
+                  match.”
+                </li>
+                <li>
+                  “Search our connected Snowflake schema for invoice tables and
+                  draft a query matching the saved query in Rowwise.”
+                </li>
+                <li>
+                  “Check why customer <code>1042</code> shows duplicate billing
+                  records using read-only queries in Rowwise.”
+                </li>
+              </ul>
+            </li>
+          </ol>
+
+          <div class="guide-callout">
+            <h3>Using Claude Code, Codex, OpenCode, or VS Code too?</h3>
+            <p>
+              The exact same local endpoint (<code>http://127.0.0.1:4320/mcp</code>)
+              works across every compatible HTTP MCP client.
+              <a class="text-link" href="/mcp/"
+                >View all client configs &amp; 17 tools
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg
+              ></a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section download">
+        <div class="wrap">
+          <img
+            class="download-mark"
+            src="/assets/brand/rowwise-mark.svg"
+            width="56"
+            height="56"
+            alt=""
+          />
+          <h2>Pair Rowwise with Cursor</h2>
+          <p class="section-lede">
+            14-day free trial on macOS, Windows, and Linux. No card required.
+          </p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-download" />
+              </svg>
+              Download Rowwise
+            </a>
+            <a class="btn" href="/guides/">Browse all guides</a>
+          </div>
+          <div class="related-strip" aria-label="Related guides">
+            <span class="related-label">Related:</span>
+            <a class="related-pill" href="/mcp/">Full MCP Hub</a>
+            <a class="related-pill" href="/guides/claude-code-postgres-mcp/"
+              >Claude Code + Postgres MCP</a
+            >
+            <a class="related-pill" href="/guides/local-ai-sql-ollama/"
+              >Offline AI SQL with Ollama</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand" href="/" aria-label="rowwise home"
+            ><img
+              src="/assets/brand/rowwise-mark.svg"
+              alt=""
+              width="32"
+              height="32"
+            />rowwise</a
+          >
+          <div class="footer-links">
+            <a href="/#features">Product</a><a href="/mcp/">MCP</a
+            ><a href="/#sources">Sources</a><a href="/#pricing">Pricing</a
+            ><a href="/guides/">Guides</a><a href="/changelog/">Changelog</a
+            ><a href="mailto:support@rowwise.dev">Support</a
+            ><a
+              href="https://nayma.ai/roadmap"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Roadmap</a
+            ><a
+              href="https://github.com/nayma-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            ><a
+              href="https://x.com/nayma_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >X</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-legal"
+            >A product of <a href="https://nayma.ai/">NAYMA</a> · © 2026 NAYMA ·
+            <a href="https://nayma.ai/privacy">Privacy</a> ·
+            <a href="https://nayma.ai/terms">Terms</a></span
+          ><span
+            >Database and client names and logos belong to their respective
+            owners.</span
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
