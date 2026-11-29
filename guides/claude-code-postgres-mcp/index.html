@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connect Claude Code to PostgreSQL Safely with Local MCP — Rowwise</title>
+    <meta
+      name="description"
+      content="Step-by-step guide to connecting Claude Code to PostgreSQL, Neon, or Supabase through Rowwise’s built-in local HTTP MCP server—read-only by default, with credentials kept local."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Rowwise" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:url"
+      content="https://rowwise.dev/guides/claude-code-postgres-mcp/"
+    />
+    <meta
+      property="og:title"
+      content="Connect Claude Code to PostgreSQL Safely with Local MCP — Rowwise"
+    />
+    <meta
+      property="og:description"
+      content="Let Claude Code inspect PostgreSQL schemas, foreign keys, and bounded query results over localhost HTTP MCP without sharing database credentials."
+    />
+    <meta
+      property="og:image"
+      content="https://rowwise.dev/assets/brand/rowwise-social-card.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rowwise logo and wordmark" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@nayma_ai" />
+    <meta
+      name="twitter:title"
+      content="Connect Claude Code to PostgreSQL with Local MCP"
+    />
+    <meta
+      name="twitter:description"
+      content="Read-only PostgreSQL schema discovery, foreign keys, and bounded queries in Claude Code via Rowwise local MCP."
+    />
+    <meta
+      name="twitter:image"
+      content="https://rowwise.dev/assets/brand/rowwise-x-card.png"
+    />
+    <meta name="twitter:image:alt" content="Rowwise app icon" />
+    <meta name="theme-color" content="#09090A" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="NAYMA" />
+    <link
+      rel="canonical"
+      href="https://rowwise.dev/guides/claude-code-postgres-mcp/"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/brand/rowwise-mark.svg"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="/assets/brand/icon-48.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/assets/brand/icon-192.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/brand/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("rowwise-theme");
+        } catch {}
+        document.documentElement.dataset.mode = ["light", "dark"].includes(
+          saved,
+        )
+          ? saved
+          : matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+      })();
+    </script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/geist-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/geist-mono-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles.css?v=8ecd1c21ad67" />
+    <script src="/subpage.js?v=d6a6d102d0e1" defer></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-XNSVRXYFXT"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-XNSVRXYFXT");
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Rowwise",
+                "item": "https://rowwise.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "MCP Server",
+                "item": "https://rowwise.dev/mcp/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Claude Code + PostgreSQL MCP Guide",
+                "item": "https://rowwise.dev/guides/claude-code-postgres-mcp/"
+              }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "headline": "How to Connect Claude Code to PostgreSQL Safely with Local MCP",
+            "description": "Step-by-step guide to giving Claude Code read-only schema discovery, foreign keys, and bounded PostgreSQL queries through Rowwise local HTTP MCP.",
+            "url": "https://rowwise.dev/guides/claude-code-postgres-mcp/",
+            "image": "https://rowwise.dev/assets/brand/rowwise-social-card.png",
+            "datePublished": "2026-11-29",
+            "dateModified": "2026-11-29",
+            "author": {
+              "@type": "Organization",
+              "@id": "https://nayma.ai/#organization",
+              "name": "NAYMA",
+              "url": "https://nayma.ai/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://nayma.ai/#organization",
+              "name": "NAYMA",
+              "url": "https://nayma.ai/"
+            }
+          },
+          {
+            "@type": "HowTo",
+            "name": "Connect Claude Code to PostgreSQL using Rowwise local MCP",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Connect PostgreSQL in Rowwise and enable Read-only mode",
+                "text": "Create a PostgreSQL connection in Rowwise (works for local Postgres, Neon, Supabase, RDS, or via OpenSSH tunnel) and turn on Read-only mode if connecting to staging or production."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Turn on Settings → MCP in Rowwise",
+                "text": "Open Settings → MCP in Rowwise and start the local server on http://127.0.0.1:4320/mcp. Leave Allow write/delete operations unchecked."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Add the HTTP MCP server in Claude Code",
+                "text": "Run claude mcp add --transport http rowwise http://127.0.0.1:4320/mcp in your terminal and verify with claude mcp list."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "Ask Claude Code to inspect tables and verify queries",
+                "text": "Ask Claude Code to inspect schema tables, foreign keys, or sample rows before writing migrations, ORM models, or bug fixes."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does Claude Code receive my PostgreSQL password?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Rowwise holds your PostgreSQL credentials locally and executes bounded tool calls on your behalf. Claude Code only connects to http://127.0.0.1:4320/mcp."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does this work with Neon, Supabase, and SSH-tunneled Postgres?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Any active PostgreSQL connection open in Rowwise—including Neon, Supabase, Amazon RDS/Aurora, and OpenSSH-tunneled databases—is automatically available while MCP is enabled."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+    </svg>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="rowwise home"
+          ><img
+            src="/assets/brand/rowwise-mark.svg"
+            width="32"
+            height="32"
+            alt=""
+          />rowwise</a
+        >
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/mcp/">MCP</a></li>
+          <li><a href="/#sources">Sources</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="icon-button theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light theme"
+          >
+            <svg class="icon sun" aria-hidden="true"><use href="#i-sun" /></svg
+            ><svg class="icon moon" aria-hidden="true">
+              <use href="#i-moon" />
+            </svg></button
+          ><a class="btn btn-primary btn-small" href="/#download">Download</a
+          ><button
+            class="icon-button mobile-toggle"
+            id="mobile-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <section class="subpage-hero" aria-label="Introduction">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Rowwise</a>
+            <span aria-hidden="true">/</span>
+            <a href="/mcp/">MCP</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Claude Code + PostgreSQL</span>
+          </nav>
+          <span class="eyebrow">Guide · Claude Code + PostgreSQL MCP</span>
+          <h1>
+            Connect Claude Code to PostgreSQL<br /><span class="accent"
+              >safely with local MCP.</span
+            >
+          </h1>
+          <p class="section-lede">
+            Instead of pasting database URLs into shell configs or risking
+            unbounded queries, route Claude Code through Rowwise’s built-in
+            local HTTP MCP server—read-only by default, with credentials kept
+            inside Rowwise.
+          </p>
+          <div class="spec-strip">
+            <span>Works with Neon, Supabase, RDS &amp; local Postgres</span>
+            <span>Loopback only (127.0.0.1:4320)</span>
+            <span>Read-only by default</span>
+            <span>No credentials in Claude config</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="wrap guide-body">
+          <h2>Four-step setup</h2>
+          <ol class="guide-steps">
+            <li>
+              <h3>Connect PostgreSQL in Rowwise</h3>
+              <p>
+                Open Rowwise and connect to your PostgreSQL server (or Neon,
+                Supabase, Amazon RDS/Aurora, or an OpenSSH-tunneled host). For
+                staging or production databases, enable
+                <strong>Read-only mode</strong> on the saved connection—Rowwise
+                enforces it natively across Query, edits, imports, and MCP.
+              </p>
+            </li>
+            <li>
+              <h3>Start the local MCP server</h3>
+              <p>
+                Open <strong>Settings → MCP</strong> in Rowwise and turn the
+                server on. By default it binds only to
+                <code>http://127.0.0.1:4320/mcp</code>, starts off on every app
+                launch, and keeps
+                <strong>Allow write/delete operations</strong> disabled.
+              </p>
+            </li>
+            <li>
+              <h3>Register Rowwise in Claude Code</h3>
+              <p>Run this single command in your terminal:</p>
+              <div class="setup-card guide-code-card">
+                <div class="setup-inner">
+                  <div class="setup-title">
+                    <span>Claude Code CLI</span>
+                    <button
+                      type="button"
+                      class="copy-button"
+                      data-copy-target="guide-claude-cmd"
+                      data-copy-status="guide-claude-status"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                  <pre><code id="guide-claude-cmd">claude mcp add --transport http rowwise http://127.0.0.1:4320/mcp</code></pre>
+                  <p
+                    class="copy-status"
+                    id="guide-claude-status"
+                    role="status"
+                    aria-live="polite"
+                  ></p>
+                </div>
+              </div>
+              <p>
+                Verify the connection with <code>claude mcp list</code> while
+                Rowwise is open.
+              </p>
+            </li>
+            <li>
+              <h3>Prompt Claude Code with live schema context</h3>
+              <p>
+                Ask Claude Code to inspect real tables and foreign keys before
+                writing SQL, API routes, or migrations. For example:
+              </p>
+              <ul class="feature-list">
+                <li>
+                  “Use Rowwise to list tables in my connected Postgres database
+                  and inspect foreign keys on <code>invoices</code> and
+                  <code>subscriptions</code> before drafting the migration.”
+                </li>
+                <li>
+                  “Sample 10 rows from <code>customers</code> and check distinct
+                  values of <code>status</code> so our TypeScript enum matches
+                  production.”
+                </li>
+                <li>
+                  “Check my saved queries in Rowwise for the revenue definition
+                  and reuse that logic in the reporting endpoint.”
+                </li>
+              </ul>
+            </li>
+          </ol>
+
+          <div class="guide-callout">
+            <h3>What tools Claude Code can call</h3>
+            <p>
+              In default read-only mode, Rowwise exposes 16 read and discovery
+              tools—including <code>list_connections</code>,
+              <code>list_tables</code>, <code>get_table_schema</code>,
+              <code>search_schema</code>, <code>foreign_keys</code>,
+              <code>sample_rows</code>, <code>distinct_values</code>,
+              <code>count_rows</code>, <code>run_query</code>,
+              <code>list_saved_queries</code>, and <code>export_results</code>.
+              Every request is capped by a 10-second deadline and bounded row
+              limits (default 100 rows, max 1,000 rows per snapshot).
+              <a class="text-link" href="/mcp/"
+                >See all 17 MCP tools &amp; client configs
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg
+              ></a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section download">
+        <div class="wrap">
+          <img
+            class="download-mark"
+            src="/assets/brand/rowwise-mark.svg"
+            width="56"
+            height="56"
+            alt=""
+          />
+          <h2>Try Rowwise with Claude Code today</h2>
+          <p class="section-lede">
+            14-day free trial on macOS, Windows, and Linux. Works with 19
+            database engines and local files.
+          </p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-download" />
+              </svg>
+              Download Rowwise
+            </a>
+            <a class="btn" href="/sources/postgresql/">PostgreSQL guide</a>
+          </div>
+          <div class="related-strip" aria-label="Related guides">
+            <span class="related-label">Related:</span>
+            <a class="related-pill" href="/mcp/">Full MCP Hub</a>
+            <a class="related-pill" href="/sources/postgresql/">PostgreSQL</a>
+            <a class="related-pill" href="/guides/query-parquet-csv-macos/"
+              >Query Parquet &amp; CSV on macOS</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand" href="/" aria-label="rowwise home"
+            ><img
+              src="/assets/brand/rowwise-mark.svg"
+              alt=""
+              width="32"
+              height="32"
+            />rowwise</a
+          >
+          <div class="footer-links">
+            <a href="/#features">Product</a><a href="/mcp/">MCP</a
+            ><a href="/#sources">Sources</a><a href="/#pricing">Pricing</a
+            ><a href="/changelog/">Changelog</a
+            ><a href="mailto:support@rowwise.dev">Support</a
+            ><a
+              href="https://nayma.ai/roadmap"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Roadmap</a
+            ><a
+              href="https://github.com/nayma-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            ><a
+              href="https://x.com/nayma_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >X</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-legal"
+            >A product of <a href="https://nayma.ai/">NAYMA</a> · © 2026 NAYMA ·
+            <a href="https://nayma.ai/privacy">Privacy</a> ·
+            <a href="https://nayma.ai/terms">Terms</a></span
+          ><span
+            >Database and client names and logos belong to their respective
+            owners.</span
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MySQL &amp; MariaDB Desktop Client with AI SQL &amp; MCP — Rowwise</title>
+    <meta name="description" content="Local-first MySQL and MariaDB desktop GUI for macOS, Windows, and Linux. Works with RDS, Aurora, PlanetScale, and Cloud SQL—with staged InnoDB edits, sessions, Ask AI, and local MCP." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rowwise" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://rowwise.dev/sources/mysql/" />
+    <meta property="og:title" content="MySQL &amp; MariaDB Desktop Client with AI SQL &amp; MCP — Rowwise" />
+    <meta property="og:description" content="Local-first MySQL and MariaDB desktop GUI for macOS, Windows, and Linux. Works with RDS, Aurora, PlanetScale, and Cloud SQL—with staged InnoDB edits, sessions, Ask AI, and local MCP." />
+    <meta property="og:image" content="https://rowwise.dev/assets/brand/rowwise-social-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rowwise logo and wordmark" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@nayma_ai" />
+    <meta name="twitter:title" content="MySQL &amp; MariaDB Desktop Client with AI SQL &amp; MCP — Rowwise" />
+    <meta name="twitter:description" content="Local-first MySQL and MariaDB desktop GUI for macOS, Windows, and Linux. Works with RDS, Aurora, PlanetScale, and Cloud SQL—with staged InnoDB edits, sessions, Ask AI, and local MCP." />
+    <meta name="twitter:image" content="https://rowwise.dev/assets/brand/rowwise-x-card.png" />
+    <meta name="twitter:image:alt" content="Rowwise app icon" />
+    <meta name="theme-color" content="#09090A" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="NAYMA" />
+    <link rel="canonical" href="https://rowwise.dev/sources/mysql/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link rel="icon" type="image/svg+xml" href="/assets/brand/rowwise-mark.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("rowwise-theme");
+        } catch {}
+        document.documentElement.dataset.mode = ["light", "dark"].includes(saved)
+          ? saved
+          : matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-mono-latin-wght-normal.woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=8ecd1c21ad67" />
+    <script src="/subpage.js?v=d6a6d102d0e1" defer></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XNSVRXYFXT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-XNSVRXYFXT");
+    </script>
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@graph": [
+            {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                        {
+                              "@type": "ListItem",
+                              "position": 1,
+                              "name": "Rowwise",
+                              "item": "https://rowwise.dev/"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 2,
+                              "name": "Sources",
+                              "item": "https://rowwise.dev/#sources"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 3,
+                              "name": "MySQL & MariaDB",
+                              "item": "https://rowwise.dev/sources/mysql/"
+                        }
+                  ]
+            },
+            {
+                  "@type": "WebPage",
+                  "@id": "https://rowwise.dev/sources/mysql/#webpage",
+                  "url": "https://rowwise.dev/sources/mysql/",
+                  "name": "MySQL & MariaDB Desktop Client with AI SQL & MCP \u2014 Rowwise",
+                  "description": "Local-first MySQL and MariaDB desktop GUI for macOS, Windows, and Linux. Works with RDS, Aurora, PlanetScale, and Cloud SQL\u2014with staged InnoDB edits, sessions, Ask AI, and local MCP.",
+                  "dateModified": "2026-11-29",
+                  "about": {
+                        "@type": "SoftwareApplication",
+                        "@id": "https://rowwise.dev/#software",
+                        "name": "Rowwise"
+                  },
+                  "publisher": {
+                        "@type": "Organization",
+                        "@id": "https://nayma.ai/#organization",
+                        "name": "NAYMA",
+                        "url": "https://nayma.ai/"
+                  }
+            },
+            {
+                  "@type": "FAQPage",
+                  "mainEntity": [
+                        {
+                              "@type": "Question",
+                              "name": "Does Rowwise support both MySQL and MariaDB?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Yes. Both MySQL and MariaDB have dedicated native connectors in Rowwise, and managed services like Amazon RDS/Aurora and Cloud SQL connect directly."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "How does Rowwise handle staged row edits in MySQL?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "On eligible InnoDB tables with a usable non-nullable key and supported scalar columns, Rowwise verifies original row values to catch stale conflicts and commits or rolls back the staged batch together."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "Can I protect production MySQL servers from accidental writes?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Yes. Enable saved Read-only mode on any connection; Rowwise enforces it natively across Query, staged edits, imports, schema changes, and MCP."
+                              }
+                        }
+                  ]
+            }
+      ]
+}
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
+      </symbol>
+      <symbol id="i-database" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0" />
+      </symbol>
+      <symbol id="i-query" viewBox="0 0 24 24">
+        <path d="m8 5-6 7 6 7m8-14 6 7-6 7m-2-16-4 18" />
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M3 10h18M9 4v16" />
+      </symbol>
+      <symbol id="i-ask" viewBox="0 0 24 24">
+        <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4" y="10" width="16" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="m7 9 3 3-3 3m6 0h4" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+    </svg>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="rowwise home"
+          ><img
+            src="/assets/brand/rowwise-mark.svg"
+            width="32"
+            height="32"
+            alt=""
+          />rowwise</a
+        >
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/mcp/">MCP</a></li>
+          <li><a href="/#sources" aria-current="page">Sources</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="icon-button theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light theme"
+          >
+            <svg class="icon sun" aria-hidden="true"><use href="#i-sun" /></svg
+            ><svg class="icon moon" aria-hidden="true">
+              <use href="#i-moon" />
+            </svg></button
+          ><a class="btn btn-primary btn-small" href="/#download">Download</a
+          ><button
+            class="icon-button mobile-toggle"
+            id="mobile-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" tabindex="-1">
+      <section class="subpage-hero" aria-label="Introduction">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Rowwise</a>
+            <span aria-hidden="true">/</span>
+            <a href="/#sources">Sources</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">MySQL &amp; MariaDB</span>
+          </nav>
+          <div class="source-hero-badge">
+            <span class="source-icon source-icon--lg" aria-hidden="true"><img src="/assets/db/mysql.svg?v=f73fa5d6b9da" width="32" height="32" alt="" /></span>
+            <span class="eyebrow">Source Guide · MySQL &amp; MariaDB</span>
+          </div>
+          <h1>MySQL &amp; MariaDB<br /><span class="accent">with AI SQL and MCP.</span></h1>
+          <p class="section-lede">Connect to self-hosted MySQL 8+, MariaDB, Amazon RDS/Aurora, PlanetScale, or Cloud SQL in one fast desktop workspace. Stage InnoDB edits with conflict checks, run transactional SQL sessions, and expose schemas safely via local MCP.</p>
+          <div class="ctas subpage-ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+              Download Rowwise
+            </a>
+            <a class="btn" href="/mcp/">Connect via local MCP</a>
+          </div>
+          <div class="spec-strip">
+            <span>MySQL &amp; MariaDB native adapters</span>
+            <span>RDS · Aurora · Cloud SQL</span>
+            <span>Staged InnoDB row edits</span>
+            <span>Mapped CSV import &amp; full export</span>
+            <span>Built-in local MCP</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="wrap">
+          <h2>Key MySQL &amp; MariaDB workflows</h2>
+          <div class="workflow-grid">
+            <article class="workflow-card">
+              <svg class="icon" aria-hidden="true"><use href="#i-grid" /></svg>
+              <h3>Exact browsing &amp; staged edits</h3>
+              <p>Load authoritative columns, indexes, unique keys, checks, foreign keys, and server DDL. Stage inserts, updates, and deletes on eligible InnoDB tables with original-row conflict detection so the batch commits or rolls back together.</p>
+            </article>
+            <article class="workflow-card">
+              <svg class="icon" aria-hidden="true"><use href="#i-terminal" /></svg>
+              <h3>Sessions, binds &amp; clean cancel</h3>
+              <p>Run scripts with bound parameters and explicit begin/commit/rollback in query-owned sessions. Cancelling a long-running query closes the server connection rather than leaving a draining query behind.</p>
+            </article>
+            <article class="workflow-card">
+              <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
+              <h3>Reviewed DDL &amp; data transfers</h3>
+              <p>Create tables, add or rename columns, and create indexes with explicit implicit-commit warnings. Run full CSV/JSON query exports and mapped CSV imports that roll back cleanly on row errors.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="wrap split">
+          <div>
+            <span class="eyebrow">Why Rowwise</span>
+            <h2>Built around real InnoDB and MySQL behavior</h2>
+            <p class="section-lede">Rowwise respects exact BIGINT/DECIMAL precision, MySQL’s implicit-commit DDL semantics, and per-connection read-only boundaries.</p>
+          </div>
+          <div>
+            <ul class="feature-list">
+              <li><strong>Exact precision cells:</strong> BIGINT and DECIMAL values display and export cleanly without JavaScript floating-point rounding.</li>
+            <li><strong>Multi-database server browsing:</strong> Connect with or without a default database selected to browse across server schemas in one workspace.</li>
+            <li><strong>Ask AI &amp; AI-assisted MySQL:</strong> Draft, explain, or fix MySQL-dialect queries using your own OpenAI, Anthropic, Gemini, or Ollama provider—without sending result rows in built-in AI calls.</li>
+            <li><strong>Local MCP for coding tools:</strong> Give Claude Code, Cursor, Codex, and OpenCode bounded read-only schema and query access while credentials remain inside Rowwise.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="faq">
+        <div class="wrap faq-layout">
+          <div>
+            <h2>MySQL &amp; MariaDB FAQ</h2>
+            <p class="section-lede">
+              Have a specific setup question?
+              <a class="text-link" href="mailto:support@rowwise.dev">Talk to us <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </p>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Does Rowwise support both MySQL and MariaDB?</summary>
+              <p>Yes. Both MySQL and MariaDB have dedicated native connectors in Rowwise, and managed services like Amazon RDS/Aurora and Cloud SQL connect directly.</p>
+            </details>
+            <details>
+              <summary>How does Rowwise handle staged row edits in MySQL?</summary>
+              <p>On eligible InnoDB tables with a usable non-nullable key and supported scalar columns, Rowwise verifies original row values to catch stale conflicts and commits or rolls back the staged batch together.</p>
+            </details>
+            <details>
+              <summary>Can I protect production MySQL servers from accidental writes?</summary>
+              <p>Yes. Enable saved Read-only mode on any connection; Rowwise enforces it natively across Query, staged edits, imports, schema changes, and MCP.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section download">
+        <div class="wrap">
+          <img class="download-mark" src="/assets/brand/rowwise-mark.svg" width="56" height="56" alt="" />
+          <h2>Try Rowwise with MySQL &amp; MariaDB</h2>
+          <p class="section-lede">14-day free trial on macOS, Windows, and Linux. One-time licenses from $49 at launch.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="/#download">
+              <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+              Download Rowwise
+            </a>
+            <a class="btn" href="/#pricing">View one-time pricing</a>
+          </div>
+          <div class="related-strip" aria-label="More source guides">
+            <span class="related-label">More guides:</span>
+            <a class="related-pill" href="/sources/postgresql/">PostgreSQL</a>
+            <a class="related-pill" href="/sources/sqlite/">SQLite</a>
+            <a class="related-pill" href="/sources/clickhouse/">ClickHouse</a>
+            <a class="related-pill" href="/sources/mongodb/">MongoDB</a>
+            <a class="related-pill" href="/mcp/">Built-in MCP</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand" href="/" aria-label="rowwise home"
+            ><img
+              src="/assets/brand/rowwise-mark.svg"
+              alt=""
+              width="32"
+              height="32"
+            />rowwise</a
+          >
+          <div class="footer-links">
+            <a href="/#features">Product</a><a href="/mcp/">MCP</a
+            ><a href="/#sources">Sources</a><a href="/#pricing">Pricing</a
+            ><a href="/changelog/">Changelog</a
+            ><a href="mailto:support@rowwise.dev">Support</a
+            ><a
+              href="https://nayma.ai/roadmap"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Roadmap</a
+            ><a
+              href="https://github.com/nayma-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            ><a
+              href="https://x.com/nayma_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >X</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-legal"
+            >A product of <a href="https://nayma.ai/">NAYMA</a> · © 2026 NAYMA ·
+            <a href="https://nayma.ai/privacy">Privacy</a> ·
+            <a href="https://nayma.ai/terms">Terms</a></span
+          ><span
+            >Database and client names and logos belong to their respective
+            owners.</span
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
