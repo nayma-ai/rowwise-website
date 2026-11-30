@@ -188,3 +188,46 @@ test("all local routes, assets, and CSS/JS cache-busting hashes are valid", () =
     }
   }
 });
+
+test("404.html is noindex and uses only root-relative local links and assets", () => {
+  const html = fs.readFileSync(path.join(ROOT, "404.html"), "utf8");
+  assert.match(html, /<meta\s+name="robots"\s+content="noindex/i);
+  assert.equal(/googletagmanager|G-XNSVRXYFXT/i.test(html), false);
+
+  for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const url = m[1];
+    if (/^(https?:|mailto:|tel:|#|data:)/i.test(url)) continue;
+    assert.ok(
+      url.startsWith("/"),
+      `404.html must use root-relative URLs so nested paths resolve cleanly (found "${url}")`,
+    );
+  }
+});
+
+test("feed.xml is valid RSS 2.0 and all internal item links resolve to existing pages", () => {
+  const xml = fs.readFileSync(path.join(ROOT, "feed.xml"), "utf8");
+  assert.match(xml, /<rss\s+version="2\.0"/);
+  assert.match(
+    xml,
+    /<atom:link\s+href="https:\/\/rowwise\.dev\/feed\.xml"\s+rel="self"\s+type="application\/rss\+xml"\s*\/>/,
+  );
+
+  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+  assert.ok(items.length >= 10, `expected >= 10 RSS items, found ${items.length}`);
+
+  for (const [idx, itemMatch] of items.entries()) {
+    const body = itemMatch[1];
+    for (const tag of ["title", "link", "guid", "pubDate", "description"]) {
+      assert.match(body, new RegExp(`<${tag}\\b[^>]*>[^<]+</${tag}>`), `feed.xml item #${idx} missing <${tag}>`);
+    }
+    const linkMatch = body.match(/<link>([^<]+)<\/link>/);
+    const url = linkMatch[1].trim();
+    assert.ok(url.startsWith("https://rowwise.dev/"), `unexpected feed link: ${url}`);
+    const pathname = url.replace("https://rowwise.dev", "");
+    const target = resolveLocalTarget(pathname, "feed.xml");
+    assert.ok(
+      target && fs.existsSync(target),
+      `feed.xml item #${idx} link "${url}" does not resolve on disk`,
+    );
+  }
+});
