@@ -6,7 +6,8 @@
 
 - Website: https://rowwise.dev/
 - Publisher: NAYMA (https://nayma.ai/)
-- Current Version: 1.0.8
+- Current stable release: Rowwise 1.0.8 for macOS, Windows, and Linux
+- Release notes: https://rowwise.dev/changelog/#v1.0.8
 - Platforms:
   - macOS: Universal `.dmg` (Apple silicon & Intel, signed and Apple notarized)
   - Linux: x86-64 `.AppImage` (tested on Ubuntu 24.04)
@@ -27,6 +28,8 @@
 ## Supported Data Sources
 
 ### 19 Database Connectors
+
+Preview labels apply to individual connectors and platform-specific connector qualification.
 - **SQL:** PostgreSQL (also supports Neon, Supabase, RDS/Aurora, Cloud SQL), MySQL, MariaDB, SQL Server, Oracle (requires Instant Client), SQLite
 - **Analytics & Cloud Warehouses:** ClickHouse, DuckDB, Snowflake, BigQuery, Amazon Redshift (read-only Preview), Databricks (read-only Preview), Trino (read-only Preview)
 - **NoSQL & Search:** MongoDB, Redis, Amazon DynamoDB (read-only; qualified on macOS), Elasticsearch (read-only Preview), OpenSearch (read-only Preview)
