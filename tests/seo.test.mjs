@@ -49,6 +49,33 @@ function resolveLocalTarget(url, htmlRelPath) {
 
 const HTML_FILES = listHtmlFiles();
 
+test("only the homepage declares the Rowwise software application", () => {
+  const definitions = [];
+  const softwareId = "https://rowwise.dev/#software";
+
+  function inspect(value, rel) {
+    if (!value || typeof value !== "object") return;
+    if (value["@id"] === softwareId || [value["@type"]].flat().includes("SoftwareApplication")) {
+      if (rel === "index.html") definitions.push(value);
+      else assert.deepEqual(value, { "@id": softwareId }, `${rel}: incomplete app declaration`);
+    }
+    for (const child of Object.values(value)) inspect(child, rel);
+  }
+
+  for (const rel of HTML_FILES) {
+    const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    for (const [, block] of html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+      inspect(JSON.parse(block), rel);
+    }
+  }
+
+  assert.equal(definitions.length, 1);
+  const [app] = definitions;
+  assert.equal(app["@id"], softwareId);
+  assert.equal(app["@type"], "SoftwareApplication");
+  assert.ok(app.applicationCategory && app.operatingSystem && app.offers.length);
+});
+
 test("the changelog references the homepage software entity and describes a collection of releases", () => {
   const changelog = fs.readFileSync(path.join(ROOT, "changelog/index.html"), "utf8");
   const homepage = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
