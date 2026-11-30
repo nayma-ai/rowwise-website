@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Rowwise Updates &amp; Guides</title>
+    <link>https://rowwise.dev/</link>
+    <description>Desktop releases, local MCP guides, and database workflows for Rowwise by NAYMA.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://rowwise.dev/feed.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>Guide: Compare PostgreSQL &amp; SQLite Table Schemas with Safe Migration Drafts</title>
+      <link>https://rowwise.dev/guides/schema-diff-postgres-sqlite/</link>
+      <guid isPermaLink="true">https://rowwise.dev/guides/schema-diff-postgres-sqlite/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Compare columns, keys, indexes, relationships, and full raw DDL across PostgreSQL and SQLite tables in Rowwise, and review conservative additive migration drafts before running any SQL.</description>
+    </item>
+
+    <item>
+      <title>Guide: Connect to PostgreSQL Over OpenSSH Tunnels &amp; Client Certificates</title>
+      <link>https://rowwise.dev/guides/ssh-tunnel-postgres/</link>
+      <guid isPermaLink="true">https://rowwise.dev/guides/ssh-tunnel-postgres/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Configure PostgreSQL OpenSSH stdio forwarding and PKCS#12 (.p12/.pfx) client certificates with fail-closed host keys and zero local listening ports.</description>
+    </item>
+
+    <item>
+      <title>Guide: Connect Codex, OpenCode &amp; VS Code to Databases via Local MCP</title>
+      <link>https://rowwise.dev/guides/codex-opencode-mcp/</link>
+      <guid isPermaLink="true">https://rowwise.dev/guides/codex-opencode-mcp/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Register Rowwise’s stateless Streamable HTTP MCP endpoint once in OpenAI Codex CLI, OpenCode, or VS Code for read-only database access across 19 engines.</description>
+    </item>
+
+    <item>
+      <title>Guide: Connect Cursor to Databases with Local MCP</title>
+      <link>https://rowwise.dev/guides/cursor-mcp-database/</link>
+      <guid isPermaLink="true">https://rowwise.dev/guides/cursor-mcp-database/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Configure .cursor/mcp.json once with Rowwise’s localhost HTTP MCP server so Cursor can inspect open schemas and run bounded read-only queries without passwords in config files.</description>
+    </item>
+
+    <item>
+      <title>Guide: Private AI SQL Offline with Ollama</title>
+      <link>https://rowwise.dev/guides/local-ai-sql-ollama/</link>
+      <guid isPermaLink="true">https://rowwise.dev/guides/local-ai-sql-ollama/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Run AI SQL drafting and evidence-backed Ask answers 100% locally via Ollama with zero cloud API keys or row uploads.</description>
+    </item>
+
+    <item>
+      <title>Guide: Connect Claude Code to PostgreSQL Safely via Local MCP</title>
+      <link>https://rowwise.dev/guides/claude-code-postgres-mcp/</link>
+      <guid isPermaLink="true">https://rowwise.dev/guides/claude-code-postgres-mcp/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Give Claude Code read-only schema, foreign-key, and bounded query context on PostgreSQL, Neon, or Supabase without sharing database credentials.</description>
+    </item>
+
+    <item>
+      <title>Guide: Query Parquet, CSV &amp; Excel Files with SQL on macOS</title>
+      <link>https://rowwise.dev/guides/query-parquet-csv-macos/</link>
+      <guid isPermaLink="true">https://rowwise.dev/guides/query-parquet-csv-macos/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Open local .parquet, .csv, .json, .jsonl, and .xlsx files as versioned read-only connections and query them offline with SQL and Ask charts.</description>
+    </item>
+
+    <item>
+      <title>Rowwise Built-in Local MCP Server &amp; 17-Tool Reference</title>
+      <link>https://rowwise.dev/mcp/</link>
+      <guid isPermaLink="true">https://rowwise.dev/mcp/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Copy-paste setup for Claude Code, Codex, Cursor, OpenCode, and VS Code plus all 17 built-in MCP tools and local loopback security guardrails.</description>
+    </item>
+
+    <item>
+      <title>Rowwise v1.0.6 — Query &amp; Explore ergonomics, plus multi-OS downloads</title>
+      <link>https://rowwise.dev/changelog/#v1.0.6</link>
+      <guid isPermaLink="true">https://rowwise.dev/changelog/#v1.0.6</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Published for macOS (signed universal .dmg), Windows (x64 .exe), and Linux (x86-64 AppImage) with improved Query/Explore layout, SQL script results, and Row Details navigation.</description>
+    </item>
+
+    <item>
+      <title>Rowwise v1.0.5 — Pro 5-device licensing, clearer Ask &amp; Query AI, and MCP improvements</title>
+      <link>https://rowwise.dev/changelog/#v1.0.5</link>
+      <guid isPermaLink="true">https://rowwise.dev/changelog/#v1.0.5</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Pro one-time licenses now cover 5 devices (Personal covers 2), Ask adds Knowledge-backed starter questions, and MCP surfaces native database errors cleanly.</description>
+    </item>
+
+    <item>
+      <title>Rowwise v1.0.4 — Production macOS updater &amp; Polar license activation</title>
+      <link>https://rowwise.dev/changelog/#v1.0.4</link>
+      <guid isPermaLink="true">https://rowwise.dev/changelog/#v1.0.4</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Shipped signed, notarized universal macOS installer with production auto-updates and offline-verifiable Polar license activation.</description>
+    </item>
+
+    <item>
+      <title>Rowwise v1.0.0 — General release foundation</title>
+      <link>https://rowwise.dev/changelog/#v1.0.0</link>
+      <guid isPermaLink="true">https://rowwise.dev/changelog/#v1.0.0</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
+      <description>19 database connectors + local CSV/Parquet/JSON/Excel files, built-in local HTTP MCP server (17 tools), Ask AI with evidence, and deep relational development workflows.</description>
+    </item>
+  </channel>
+</rss>

@@ -94,6 +94,7 @@
 - [Rowwise vs Beekeeper Studio](https://rowwise.dev/vs/beekeeper-studio/): Native Rust/Tauri footprint vs Electron, all-connectors one-time pricing, local files, and MCP comparison
 - [Rowwise vs Sequel Ace](https://rowwise.dev/vs/sequel-ace/): Cross-platform MySQL/MariaDB + 17 additional engines, Ask AI, and MCP comparison
 - [Rowwise Changelog](https://rowwise.dev/changelog/): Desktop release notes for 1.0.6 and earlier versions
+- [Rowwise RSS Feed](https://rowwise.dev/feed.xml): RSS 2.0 feed for desktop releases, MCP updates, and developer guides
 - [NAYMA](https://nayma.ai/): Parent company behind Rowwise
 - [NAYMA Product Roadmap](https://nayma.ai/roadmap): Ecosystem product direction
 - [NAYMA Privacy Policy](https://nayma.ai/privacy): Privacy policy
