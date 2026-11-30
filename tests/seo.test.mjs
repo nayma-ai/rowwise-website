@@ -49,6 +49,17 @@ function resolveLocalTarget(url, htmlRelPath) {
 
 const HTML_FILES = listHtmlFiles();
 
+test("the changelog references the homepage software entity and describes a collection of releases", () => {
+  const changelog = fs.readFileSync(path.join(ROOT, "changelog/index.html"), "utf8");
+  const homepage = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const graph = (html) =>
+    JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)[1])["@graph"];
+  const collection = graph(changelog).find((entity) => entity["@type"] === "CollectionPage");
+  const software = graph(homepage).find((entity) => entity["@type"] === "SoftwareApplication");
+  assert.deepEqual(collection.about, { "@id": software["@id"] });
+  assert.ok(graph(changelog).some((entity) => entity["@type"] === "BreadcrumbList"));
+});
+
 test("all HTML pages have unique titles, valid JSON-LD, intact heading hierarchy, and valid Twitter meta attributes", () => {
   assert.ok(HTML_FILES.length >= 30, `expected >= 30 HTML pages, found ${HTML_FILES.length}`);
 
