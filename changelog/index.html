@@ -36,7 +36,7 @@
     />
     <meta
       name="twitter:description"
-      content="See what is new in Rowwise 1.0.6 and earlier desktop releases."
+      content="See what is new in Rowwise 1.0.8 and earlier desktop releases."
     />
     <meta
       name="twitter:image"
@@ -158,7 +158,7 @@
               "@type": "SoftwareApplication",
               "@id": "https://rowwise.dev/#software",
               "name": "Rowwise",
-              "softwareVersion": "1.0.6"
+              "softwareVersion": "1.0.8"
             }
           }
         ]
@@ -247,7 +247,7 @@
               <svg class="icon" aria-hidden="true">
                 <use href="#i-download" />
               </svg>
-              Download 1.0.6
+              Download 1.0.8
             </a>
             <a class="btn" href="/mcp/">Explore MCP docs</a>
             <a class="btn" href="/feed.xml">RSS feed</a>
@@ -257,11 +257,56 @@
 
       <section class="page-section">
         <div class="wrap changelog-list">
+          <article class="release-entry" id="v1.0.8">
+            <div class="release-meta">
+              <span class="release-version">v1.0.8</span>
+              <time datetime="2026-11-30">30 Nov 2026</time>
+              <span class="source-badge qualified">Latest</span>
+            </div>
+            <div class="release-body">
+              <h2>OpenSSH tunnels, credential vaults, and faster grid work</h2>
+              <p class="release-summary">
+                Available for macOS (Apple silicon and Intel), Windows x64, and
+                Linux x86-64.
+              </p>
+              <ul class="feature-list">
+                <li>
+                  Connect over OpenSSH to PostgreSQL, MySQL, MariaDB, Redis,
+                  MongoDB, ClickHouse, and SQL Server using public-key
+                  authentication.
+                </li>
+                <li>
+                  macOS Keychain and Windows Credential Manager store saved
+                  credentials by default. Legacy saved credentials migrate as
+                  they’re used. Check the active backend in Settings → General.
+                  Linux uses local credential files restricted to your user
+                  account.
+                </li>
+                <li>
+                  Resize, auto-fit, and reorder result columns. Select a cell
+                  range to see live stats or copy it as TSV. In Explore Edit
+                  mode, stage or revert individual fields from Row Details.
+                </li>
+                <li>
+                  Run a SQL script directly from Query and see per-statement row
+                  counts and timings. The SQL editor also adds multi-cursor
+                  editing and better autocomplete for tables referenced in the
+                  query.
+                </li>
+                <li>
+                  Copy Cursor and Codex setup from Settings → MCP → Client
+                  setup. MCP checks open connections before reporting health,
+                  and query rows now use named keys. Read-only defaults, result
+                  limits, and CSV and JSON exports stay the same.
+                </li>
+              </ul>
+            </div>
+          </article>
+
           <article class="release-entry" id="v1.0.6">
             <div class="release-meta">
               <span class="release-version">v1.0.6</span>
               <time datetime="2026-11-24">24 Nov 2026</time>
-              <span class="source-badge qualified">Latest</span>
             </div>
             <div class="release-body">
               <h2>Query &amp; Explore ergonomics, plus multi-OS downloads</h2>

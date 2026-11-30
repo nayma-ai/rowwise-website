@@ -348,6 +348,10 @@
               defaults to <code>4320</code>). 3) Register the local HTTP
               endpoint in your client below.
             </p>
+            <p class="privacy-note">
+              In Rowwise 1.0.8, use Settings → MCP → Client setup to copy the
+              Cursor configuration or the Codex command for your port.
+            </p>
           </div>
 
           <div class="subpage-tabs-wrap">
@@ -646,6 +650,13 @@
           <div class="section-heading">
             <span class="eyebrow">02 / Tool catalogue</span>
             <h2>17 built-in MCP tools</h2>
+            <p>
+              Query results, samples, and retained pages return named row
+              objects. Use the keys from the column metadata, including when
+              column names repeat. Client integrations that read arrays should
+              switch to named keys and remove any
+              <code>row_format</code> argument.
+            </p>
             <p class="section-lede">
               Assistants see currently open Rowwise sessions—including
               PostgreSQL, MySQL, ClickHouse, DuckDB, Snowflake, BigQuery,

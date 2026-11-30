@@ -6,7 +6,7 @@
 
 - Website: https://rowwise.dev/
 - Publisher: NAYMA (https://nayma.ai/)
-- Current Version: 1.0.6
+- Current Version: 1.0.8
 - Platforms:
   - macOS: Universal `.dmg` (Apple silicon & Intel, signed and Apple notarized)
   - Linux: x86-64 `.AppImage` (tested on Ubuntu 24.04)
@@ -20,6 +20,8 @@
 - **Ask AI with evidence:** Ask plain-language questions and receive answers with charts, supporting rows, and inspectable SQL grounded in connected schemas and saved Knowledge definitions.
 - **AI-assisted SQL:** Write SQL with autocomplete and formatting, or ask AI to draft, explain, or fix queries, and inspect execution plans on supported engines.
 - **Scripts and transactions:** Run multi-statement SQL scripts with per-statement results, named parameters, and persistent sessions with commit/rollback controls on supported engines.
+- **SSH and credentials:** Public-key OpenSSH tunneling for PostgreSQL, MySQL, MariaDB, Redis, MongoDB, ClickHouse, and SQL Server. macOS Keychain and Windows Credential Manager store saved credentials by default.
+- **Grid and script workflows:** Column sizing and reordering, cell-range TSV copy and live stats, staged Row Details edits, and SQL scripts with per-statement timing.
 - **Built-in local MCP server:** Exposes currently connected sources, discovered schemas, bounded reads, saved queries, and recent SQL over local HTTP (`http://127.0.0.1:4320/mcp`). Off on each launch and read-only by default; write/delete tools require explicit opt-in, and saved read-only connections stay protected.
 
 ## Supported Data Sources
@@ -93,7 +95,7 @@
 - [Rowwise vs pgAdmin 4](https://rowwise.dev/vs/pgadmin/): Native Rust/Tauri PostgreSQL client vs browser-based UI, multi-engine coverage, Ask AI, and MCP comparison
 - [Rowwise vs Beekeeper Studio](https://rowwise.dev/vs/beekeeper-studio/): Native Rust/Tauri footprint vs Electron, all-connectors one-time pricing, local files, and MCP comparison
 - [Rowwise vs Sequel Ace](https://rowwise.dev/vs/sequel-ace/): Cross-platform MySQL/MariaDB + 17 additional engines, Ask AI, and MCP comparison
-- [Rowwise Changelog](https://rowwise.dev/changelog/): Desktop release notes for 1.0.6 and earlier versions
+- [Rowwise Changelog](https://rowwise.dev/changelog/): Desktop release notes for 1.0.8 and earlier versions
 - [Rowwise RSS Feed](https://rowwise.dev/feed.xml): RSS 2.0 feed for desktop releases, MCP updates, and developer guides
 - [NAYMA](https://nayma.ai/): Parent company behind Rowwise
 - [NAYMA Product Roadmap](https://nayma.ai/roadmap): Ecosystem product direction
