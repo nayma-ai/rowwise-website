@@ -1,6 +1,6 @@
 # Rowwise website
 
-This repository hosts the static website for **Rowwise 1.0.8**, the stable desktop database client for macOS, Windows, and Linux. [Downloads](https://rowwise.dev/#download) · [1.0.8 release notes](https://rowwise.dev/changelog/#v1.0.8)
+This repository hosts the static website for **Rowwise 1.0.9**, the stable desktop database client for macOS, Windows, and Linux. [Downloads](https://rowwise.dev/#download) · [1.0.9 release notes](https://rowwise.dev/changelog/#v1.0.9)
 
 ## Stable release
 

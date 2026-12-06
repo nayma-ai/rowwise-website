@@ -5,8 +5,16 @@
     <link>https://rowwise.dev/</link>
     <description>Desktop releases, local MCP guides, and database workflows for Rowwise by NAYMA.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 17:33:29 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 04:57:07 +0000</lastBuildDate>
     <atom:link href="https://rowwise.dev/feed.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>Rowwise v1.0.9 — PostgreSQL Query grid editing and schema browsing</title>
+      <link>https://rowwise.dev/changelog/#v1.0.9</link>
+      <guid isPermaLink="true">https://rowwise.dev/changelog/#v1.0.9</guid>
+      <pubDate>Sun, 06 Dec 2026 04:57:07 +0000</pubDate>
+      <description>Stage and review PostgreSQL query result edits, refresh the original query after applying changes, and choose which schemas to browse.</description>
+    </item>
 
     <item>
       <title>Rowwise v1.0.8 — OpenSSH tunnels, credential vaults, and faster grid work</title>

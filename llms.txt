@@ -6,8 +6,8 @@
 
 - Website: https://rowwise.dev/
 - Publisher: NAYMA (https://nayma.ai/)
-- Current stable release: Rowwise 1.0.8 for macOS, Windows, and Linux
-- Release notes: https://rowwise.dev/changelog/#v1.0.8
+- Current stable release: Rowwise 1.0.9 for macOS, Windows, and Linux
+- Release notes: https://rowwise.dev/changelog/#v1.0.9
 - Platforms:
   - macOS: Universal `.dmg` (Apple silicon & Intel, signed and Apple notarized)
   - Linux: x86-64 `.AppImage` (tested on Ubuntu 24.04)
@@ -98,7 +98,7 @@ Preview labels apply to individual connectors and platform-specific connector qu
 - [Rowwise vs pgAdmin 4](https://rowwise.dev/vs/pgadmin/): Native Rust/Tauri PostgreSQL client vs browser-based UI, multi-engine coverage, Ask AI, and MCP comparison
 - [Rowwise vs Beekeeper Studio](https://rowwise.dev/vs/beekeeper-studio/): Native Rust/Tauri footprint vs Electron, all-connectors one-time pricing, local files, and MCP comparison
 - [Rowwise vs Sequel Ace](https://rowwise.dev/vs/sequel-ace/): Cross-platform MySQL/MariaDB + 17 additional engines, Ask AI, and MCP comparison
-- [Rowwise Changelog](https://rowwise.dev/changelog/): Desktop release notes for 1.0.8 and earlier versions
+- [Rowwise Changelog](https://rowwise.dev/changelog/): Desktop release notes for 1.0.9 and earlier versions
 - [Rowwise RSS Feed](https://rowwise.dev/feed.xml): RSS 2.0 feed for desktop releases, MCP updates, and developer guides
 - [NAYMA](https://nayma.ai/): Parent company behind Rowwise
 - [NAYMA Product Roadmap](https://nayma.ai/roadmap): Ecosystem product direction
