@@ -67,6 +67,7 @@ Preview labels apply to individual connectors and platform-specific connector qu
 - [Rowwise Homepage](https://rowwise.dev/): Product overview, Ask demo video, MCP setup, 19 connectors + files, pricing, FAQ, and desktop downloads
 - [Rowwise MCP Server Guide](https://rowwise.dev/mcp/): Client setup commands for Claude Code, Codex, Cursor, OpenCode, and VS Code, plus all 17 built-in MCP tools and local security guardrails
 - [Rowwise Guides Hub](https://rowwise.dev/guides/): Directory of MCP tutorials, offline AI SQL workflows, all 18 database & file connector guides (19 engines + files), and desktop client comparisons
+- [Ask AI Questions About Your Database](https://rowwise.dev/guides/ask-ai-database/): Ask a question in plain language and verify the answer against its chart, supporting rows, and SQL
 - [Connect Claude Code to PostgreSQL with Local MCP](https://rowwise.dev/guides/claude-code-postgres-mcp/): Step-by-step walkthrough for read-only Postgres/Neon/Supabase MCP access in Claude Code
 - [Connect Cursor to Databases with Local MCP](https://rowwise.dev/guides/cursor-mcp-database/): Configure .cursor/mcp.json once with Rowwise's local HTTP MCP server for read-only access across 19 database engines
 - [Connect Codex, OpenCode & VS Code to Databases via Local MCP](https://rowwise.dev/guides/codex-opencode-mcp/): Register Rowwise's stateless Streamable HTTP MCP server in Codex CLI, opencode.json, or .vscode/mcp.json with zero passwords in config files

@@ -5,8 +5,16 @@
     <link>https://rowwise.dev/</link>
     <description>Desktop releases, local MCP guides, and database workflows for Rowwise by NAYMA.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 04:57:07 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0300</lastBuildDate>
     <atom:link href="https://rowwise.dev/feed.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>Ask AI Questions About Your Database</title>
+      <link>https://rowwise.dev/guides/ask-ai-database/</link>
+      <guid isPermaLink="true">https://rowwise.dev/guides/ask-ai-database/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0300</pubDate>
+      <description>Ask a question in plain language and verify the answer against its chart, supporting rows, and SQL.</description>
+    </item>
 
     <item>
       <title>Rowwise v1.0.9 — PostgreSQL Query grid editing and schema browsing</title>

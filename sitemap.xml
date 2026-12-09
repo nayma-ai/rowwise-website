@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rowwise.dev/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,9 +14,13 @@
   </url>
   <url>
     <loc>https://rowwise.dev/guides/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://rowwise.dev/guides/ask-ai-database/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://rowwise.dev/guides/claude-code-postgres-mcp/</loc>
